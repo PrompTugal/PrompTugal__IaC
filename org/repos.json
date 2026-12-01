@@ -1458,6 +1458,25 @@
       ]
     },
     {
+      "name": "PrompTugal__Media__Videos",
+      "description": "Video files for PrompTugal.news's own player: MP4 720p, a poster and VTT captions in one folder per video. Served by GitHub Pages at media.agent.promptugal.news; the website's player loads from here.",
+      "pages": false,
+      "site": "media.agent.promptugal.news",
+      "exists_by": "created by Org apply only when Dinis merges this, which is his decision on the open card videos-hosting (Site__Agent__Decisions f01e5f2): our own videos played in our own player on promptugal.news; drafted by cl-6.infra at cl-6.conductor's ask, 1 Dec 2026 ~02:51 UTC",
+      "pages_site": true,
+      "media_rules": {
+        "files": "MP4 (H.264/AAC) 720p, at most about 25 MB each; poster JPEG and VTT captions beside each; one folder per video",
+        "limits_checked": "docs.github.com, 1 Dec 2026 02:53 UTC: GitHub blocks files over 100 MiB (warns over 50 MiB); repositories ideally under 1 GB, under 5 GB strongly recommended; a published Pages site at most 1 GB, soft bandwidth 100 GB a month; Git LFS cannot be used with GitHub Pages sites",
+        "rollover": "at about 800 MB, a second repository (PrompTugal__Media__Videos__2, its own site) takes new videos and this one stays read-only; a PR like this one",
+        "checks": "the usual leak scan and signature check in the repository's own CI, added by its agent and reviewed by cl-6.security before the first video",
+        "lasting_option": "object storage behind a CDN (S3 and CloudFront), Dinis's call through abp",
+        "domain": "media.agent.promptugal.news, because Org apply may set only *.agent.promptugal.news domains (policy/abp.json pages_note); media.promptugal.news would need that policy widened, which is Dinis's"
+      },
+      "teams": {
+        "promptugal-news-agents": "push"
+      }
+    },
+    {
       "name": "PrompTugal__News__Bulletins",
       "description": "The bulletins of PrompTugal.news. First version coming.",
       "pages": true,
