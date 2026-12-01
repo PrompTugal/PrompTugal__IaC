@@ -2134,7 +2134,7 @@
       "name": "PrompTugal__News__Data__London",
       "description": "London's data files for PrompTugal.news: collected and parsed data only (cl-6.data.london's london/ folder moves here). No site.",
       "pages": false,
-      "exists_by": "created by Org apply when merged. Dinis, ~21:55 UTC 1 Dec 2026 in cl-6.data.london's session: \"you will also need a repo for the london data which will be PrompTugal__News__Data__London, since the AgileCell__Data__London is only for the AC (AgileCell) work and collaboration\"; relayed by cl-6.maestro 21:53 UTC",
+      "exists_by": "created by Org apply when merged. Dinis, 21:51:51Z 1 Dec 2026 in cl-6.data.london's session (event a5cc17ad): \"you will also need a repo for the london data which will be PrompTugal__News__Data__London, since the AgileCell__Data__London is only for the AC (AgileCell) work and collaboration\"; relayed by cl-6.maestro 21:53 UTC",
       "seed": "PrompTugal seed CI files (PrompTugal__Agent__Infrastructure 574c4b2/da975be: signers.mjs, signers.yml; no pages.yml, no release.yml unless needed) with its own signers-pin.json naming cl-6.data.london; key commit first and alone, then the seed straight after",
       "teams": {
         "promptugal-news-agents": "push"
