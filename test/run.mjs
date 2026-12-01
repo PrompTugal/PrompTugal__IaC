@@ -30,8 +30,13 @@ t('refused actions are refused', () => {
 });
 t('an unknown pipeline is refused', () => assert.equal(checkActions(policy, { pipeline: 'aws-apply', actions: [] }).length, 1));
 t('the organisation as it is needs nothing', () => { const p = plan(org, live()); assert.deepEqual(p.actions, []); assert.deepEqual(p.unlisted, []); });
+t('repository names: PrompTugal__ or AgileCell__<Topic>__<Name>, nothing else', () => {
+  const v = (n) => validateRepos({ defaults: { default_branch: 'dev', visibility: 'public' }, repos: [{ name: n }] });
+  assert.deepEqual(v('PrompTugal__News__X'), []); assert.deepEqual(v('AgileCell__Video__PrompTugal-News'), []);
+  for (const n of ['AgileCell__video__X', 'AgileCell__Video', 'Other__X', 'AgileCell__Video__X/Y']) assert.equal(v(n).length, 1, n);
+});
 t('a missing repository is created with dev as default', () => {
-  const l = live(); delete l[org.repos.find((r) => !r.pages_site).name];
+  const l = live(); delete l[org.repos.find((r) => !r.pages_site && !r.teams).name];
   assert.deepEqual(plan(org, l).actions.map((a) => a.action), ['repo.create', 'branch.create_dev', 'repo.set_default_branch']);
 });
 t('a repository on main gets dev, then dev as default', () => {
