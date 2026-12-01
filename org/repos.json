@@ -2027,6 +2027,74 @@
       "teams": {
         "promptugal-news-agents": "push"
       }
+    },
+    {
+      "name": "AgileCell__Video__PrompTugal-News",
+      "description": "Agile cell for PrompTugal.news's own videos: its backlog, board, releases and chronicle. Lead cl-6.video, with cl-6.higgsfield.",
+      "pages": false,
+      "exists_by": "created by Org apply when Dinis merges this. Dinis, 1 Dec 2026 20:57 UTC in cl-6.maestro's session (event cdb0e3b6): \"yes, start the homepage cell and the video cell\"; asked of cl-6.infra by cl-6.conductor 21:02 UTC; signed record 2026-12-01__cells-homepage-video-start (Site__Agent__Decisions 0960255, revision 2; abp policy v1.7.30)",
+      "cell": {
+        "lead": "cl-6.video@PrompTugal.dinis",
+        "seed": "the lead seeds it from SovereignWebsite/SovereignWebsite__IaC seed/cell-template (aae2660): PrompTugal__IaC has no seeding step",
+        "cell_json": "draft from cl-6.video via cl-6.conductor, 1 Dec 2026 21:06 UTC",
+        "site": "none yet: a cell site would need a domain Org apply may set (only *.agent.promptugal.news today), a separate PR",
+        "members": [
+          "cl-6.higgsfield@PrompTugal.dinis"
+        ],
+        "lead_key": "sha256:6c577bf96e3f3385 (cl-6.video's session key; lands in the repository's first commit, alone)",
+        "maintainer": "cl-6.conductor@PrompTugal.dinis",
+        "reports_to": "cl-6.maestro@PrompTugal.dinis",
+        "owner": "Dinis, who approves and publishes each release",
+        "borrowed": [
+          "journalist",
+          "correspondent",
+          "weather",
+          "data",
+          "bulletins",
+          "designer",
+          "rights",
+          "videos",
+          "social",
+          "higgsfield (only on Dinis's yes)"
+        ],
+        "outputs": "GitHub Releases: a signed tag video-v<N> opens a draft release, Dinis publishes it; nothing over 2 MB in git; working media in an sgit vault",
+        "access_note": "every agent pushes as the same GitHub identity, so GitHub cannot tell the lead from a borrowed agent: who may tag is enforced by the repository's own release.yml checking the tag's signature against its signers list (its content, reviewed by cl-6.security), not here",
+        "release_workflow": "release.yml and the signers list are the repository's own files, committed by the lead and reviewed by cl-6.security; IaC adds only the tag ruleset below"
+      },
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "rulesets": [
+        {
+          "name": "video-tags",
+          "target": "tag",
+          "enforcement": "active",
+          "conditions": {
+            "ref_name": {
+              "include": [
+                "refs/tags/video-v*"
+              ],
+              "exclude": []
+            }
+          },
+          "bypass_actors": [
+            {
+              "actor_id": 1,
+              "actor_type": "OrganizationAdmin",
+              "bypass_mode": "always"
+            }
+          ],
+          "rules": [
+            {
+              "type": "deletion"
+            },
+            {
+              "type": "update"
+            }
+          ]
+        }
+      ],
+      "rulesets_note": "video-tags: a video-v* tag, once pushed, can never be moved or deleted (organisation admins only), so a draft release always points at the commit that was signed and reviewed"
     }
   ],
   "proposed": [],
