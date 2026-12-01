@@ -2056,6 +2056,23 @@
         }
       ],
       "rulesets_note": "video-tags: a video-v* tag, once pushed, can never be moved or deleted (organisation admins only), so a draft release always points at the commit that was signed and reviewed"
+    },
+    {
+      "name": "AgileCell__Data__London",
+      "description": "Agile cell for London's data: collection, parsing and visualisation, published at london.live.promptugal.news.",
+      "pages": false,
+      "site": "london.live.promptugal.news",
+      "pages_site": true,
+      "exists_by": "created by Org apply when Dinis merges this. Dinis, ~21:30 UTC 1 Dec 2026 in cl-6.data.london's session, relayed by cl-6.maestro 21:26 UTC; decisions record pending",
+      "cell": {
+        "lead": "pending: the lead session is with Dinis (cl-6.maestro)",
+        "seed": "PrompTugal cell seed, PrompTugal__Agent__Infrastructure 574c4b2 (passed by cl-6.security), plus a site: Pages from dev, root",
+        "cell_json": "pending the lead's cell.json",
+        "site_note": "Pages builds from dev's root, so any pushed commit is published; the seed's signers check reports but does not gate the site. cl-6.security to rule whether a gated Pages workflow is needed first"
+      },
+      "teams": {
+        "promptugal-news-agents": "push"
+      }
     }
   ],
   "proposed": [],

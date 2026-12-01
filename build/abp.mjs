@@ -139,3 +139,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (errs.length) { console.error(errs.join('\n')); console.error(`ABP REFUSED (${errs.length})`); process.exit(1); }
   console.log(`ABP OK (${cmd || 'validate'})`);
 }
+
+// A Pages site Org apply may set: under *.agent.promptugal.news, or named exactly in the org-apply pipeline's extra_sites.
+export function siteAllowed(site, policy) {
+  const extra = policy?.pipelines?.['org-apply']?.extra_sites || [];
+  return typeof site === 'string' && (/^[a-z0-9.-]+\.agent\.promptugal\.news$/.test(site) || extra.includes(site));
+}
