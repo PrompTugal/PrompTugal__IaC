@@ -27,6 +27,16 @@ for (const a of p.actions) {
   } else if (a.action === 'repo.set_default_branch') must(await gh('PATCH', base, { default_branch: 'dev' }), `default branch dev ${a.target}`);
   // pages_build "workflow": Pages from GitHub Actions (the repository's own gated pages.yml), never from a branch.
   else if (a.action === 'pages.enable') must(await gh('POST', `${base}/pages`, r.pages_build === 'workflow' ? { build_type: 'workflow' } : { source: { branch: 'dev', path: '/' } }), `pages ${a.target} (${r.pages_build === 'workflow' ? 'from its workflow' : 'from dev'})`, [201, 409]);
+  else if (a.action === 'pages.env_dev_only') {
+    // Only for a workflow-built site: its github-pages environment deploys from dev only. Adds the dev policy; never
+    // deletes another policy (one that is there already is reported, and the next plan shows the site as not dev-only).
+    if (r.pages_build !== 'workflow' || !r.pages_site) throw new Error(`${a.target}: not a workflow-built site`);
+    must(await gh('PUT', `${base}/environments/github-pages`, { deployment_branch_policy: { protected_branches: false, custom_branch_policies: true } }), `github-pages environment of ${a.target}: custom branch policies`);
+    const pol = await gh('GET', `${base}/environments/github-pages/deployment-branch-policies`);
+    const list = Array.isArray(pol.data?.branch_policies) ? pol.data.branch_policies : [];
+    if (!list.some((q) => q.name === 'dev' && (q.type ?? 'branch') === 'branch')) must(await gh('POST', `${base}/environments/github-pages/deployment-branch-policies`, { name: 'dev', type: 'branch' }), `github-pages environment of ${a.target}: deploy from dev only`, [200, 201]);
+    for (const q of list.filter((q) => !(q.name === 'dev' && (q.type ?? 'branch') === 'branch'))) console.log(`note: ${a.target} github-pages also allows ${q.type || 'branch'} ${q.name}; left for Dinis (Org apply never deletes)`);
+  }
   else if (a.action === 'pages.set_cname') {
     // Only the site its own entry names, never a domain outside the zone the policy lists.
     if (a.cname !== r.site || !siteAllowed(r.site, policy)) throw new Error(`${a.target}: custom domain ${a.cname} is not its site`);

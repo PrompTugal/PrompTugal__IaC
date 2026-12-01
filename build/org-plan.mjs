@@ -25,6 +25,7 @@ export function plan(org, live, opts = {}) {
       actions.push({ action: 'branch.create_dev', target: r.name });
       actions.push({ action: 'repo.set_default_branch', target: r.name });
       if (r.pages_site) actions.push({ action: 'pages.enable', target: r.name });
+      if (r.pages_site && r.pages_build === 'workflow') actions.push({ action: 'pages.env_dev_only', target: r.name });
       if (r.pages_site && r.site) actions.push({ action: 'pages.set_cname', target: r.name, cname: r.site });
       for (const [t, perm] of Object.entries(r.teams || {})) if (perm === 'push') actions.push({ action: 'team.grant_push', target: r.name, team: t });
       continue;
@@ -34,6 +35,7 @@ export function plan(org, live, opts = {}) {
     const diff = SETTINGS.filter((k) => OWN.has(k) && r._own.includes(k) && (l[k] ?? null) !== (r[k] ?? null));
     if (diff.length) actions.push({ action: 'repo.update_settings', target: r.name, fields: diff });
     if (r.pages_site && !l.has_pages) actions.push({ action: 'pages.enable', target: r.name });
+    if (r.pages_site && r.pages_build === 'workflow' && l.env_dev_only !== true) actions.push({ action: 'pages.env_dev_only', target: r.name });
     if (r.pages_site && r.site && (l.cname ?? null) !== r.site) actions.push({ action: 'pages.set_cname', target: r.name, cname: r.site });
     // HTTPS only once GitHub has the certificate for this site; until then it is reported, and the next run tries again.
     if (r.pages_site && r.site && l.cname === r.site && !l.https_enforced) {
@@ -91,7 +93,15 @@ export async function liveRepos(org, spec = null) {
         const ctx = want.rulesets.find((q) => q.after_status)?.after_status;
         if (ctx && dev.status === 200) { const st = await gh('GET', `/repos/${org}/${x.name}/commits/dev/status`); dev_status = (st.data?.statuses || []).find((q) => q.context === ctx)?.state ?? null; }
       }
-      out[x.name] = { ...x, has_dev: dev.status === 200, cname, teams, https_enforced, cert_state, cname_changed_at, rulesets, dev_status };
+      // A workflow-built site: its github-pages environment must deploy from dev only (cl-6.security, 1 Dec 2026).
+      let env_dev_only = null;
+      if (x.has_pages && want?.pages_build === 'workflow') {
+        const env = await gh('GET', `/repos/${org}/${x.name}/environments/github-pages`);
+        const dbp = env.status === 200 ? env.data?.deployment_branch_policy : null;
+        const pol = dbp?.custom_branch_policies ? await gh('GET', `/repos/${org}/${x.name}/environments/github-pages/deployment-branch-policies`) : null;
+        env_dev_only = devOnly(dbp, pol?.data?.branch_policies);
+      }
+      out[x.name] = { ...x, has_dev: dev.status === 200, cname, teams, https_enforced, cert_state, cname_changed_at, rulesets, dev_status, env_dev_only };
     }
     if (r.data.length < 100) break;
   }
@@ -113,4 +123,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const p = plan(org, live, { nudge: process.env.ORG_NUDGE === '1' });
   if (process.argv[2]) writeFileSync(process.argv[2], JSON.stringify(p, null, 2));
   console.log(markdown(p));
+}
+
+// The github-pages environment deploys from dev only: custom branch policies on, protected-branches mode off, and
+// exactly one policy, the branch dev. Anything else (no environment, other policies) is not dev-only.
+export function devOnly(dbp, policies) {
+  return !!dbp && dbp.custom_branch_policies === true && dbp.protected_branches === false && Array.isArray(policies)
+    && policies.length === 1 && policies[0]?.name === 'dev' && (policies[0]?.type ?? 'branch') === 'branch';
 }

@@ -2107,12 +2107,28 @@
         "lead": "pending: the lead session is with Dinis (cl-6.maestro)",
         "seed": "PrompTugal cell seed, PrompTugal__Agent__Infrastructure da975be, with its gated pages.yml",
         "cell_json": "pending the lead's cell.json",
-        "site_note": "The site is held: pages_site false, so no Pages, no custom domain and no DNS record yet (cl-6.security, 21:27 UTC). When cl-6.security passes the seed's gated pages.yml (PrompTugal__Agent__Infrastructure da975be), a small PR sets pages_site true and adds the CNAME; Org apply then enables Pages with build_type workflow (pages_build), never from a branch."
+        "site_note": "Pages from GitHub Actions only (pages_build workflow): the cell's gated pages.yml from the seed (PrompTugal__Agent__Infrastructure da975be) publishes site/ only after the pinned signers check passes on that exact dev commit, and Org apply limits the github-pages environment to dev (pages.env_dev_only). Turned on at Dinis's word, 21:29 UTC 1 Dec 2026 in cl-6.infra's session (\"can you create that new data site for london\")."
       },
       "teams": {
         "promptugal-news-agents": "push"
       },
-      "pages_build": "workflow"
+      "pages_build": "workflow",
+      "site_hold": "pages_site false until this repository's dev holds the passed seed (PrompTugal__Agent__Infrastructure da975be: signers-pin.json, signers.mjs, the gated pages.yml) and cl-6.security has post-reviewed it; then a one-line PR sets pages_site true (cl-6.security, 21:37 UTC 1 Dec 2026)"
+    },
+    {
+      "name": "PrompTugal__News__London",
+      "description": "London on PrompTugal.news: the London section site at london.promptugal.news.",
+      "pages": false,
+      "site": "london.promptugal.news",
+      "pages_site": false,
+      "pages_build": "workflow",
+      "exists_by": "created by Org apply at Dinis's word in cl-6.infra's session, 21:29 UTC 1 Dec 2026: \"can you also create the repo and domain for london.promptugal.news\"",
+      "site_note": "Pages from GitHub Actions only, from a gated pages.yml like the cell seed's (PrompTugal__Agent__Infrastructure da975be): published only after the pinned signers check passes on that exact dev commit; the github-pages environment deploys from dev only. Its lead and keys follow from cl-6.maestro.",
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false until this repository's dev holds the passed seed (PrompTugal__Agent__Infrastructure da975be: signers-pin.json, signers.mjs, the gated pages.yml) and cl-6.security has post-reviewed it; then a one-line PR sets pages_site true (cl-6.security, 21:37 UTC 1 Dec 2026)",
+      "seed": "PrompTugal cell seed CI files, PrompTugal__Agent__Infrastructure da975be (signers.mjs, release-fetch.mjs, signers.yml, gated pages.yml; release.yml optional), plus its own .github/ci/signers-pin.json naming its lead; key commit first, alone, then the seed straight after"
     }
   ],
   "proposed": [],

@@ -68,7 +68,8 @@
         "team.grant_push",
         "pages.enforce_https",
         "pages.nudge_certificate",
-        "ruleset.create"
+        "ruleset.create",
+        "pages.env_dev_only"
       ],
       "refused_always": [
         "repo.delete",
@@ -95,9 +96,11 @@
       "nudge_note": "pages.nudge_certificate clears an agent site's custom domain and sets the same one again, so GitHub re-checks DNS and requests the certificate; only when there is none or it failed, never while one is pending. The domains were set before their DNS records existed (run 45742880611: 77 sites with no certificate requested). The same fix SovereignWebsite__IaC uses.",
       "ruleset_note": "ruleset.create creates a ruleset that a repository's own entry in org/repos.json names, when one of that name is missing; it never changes or deletes one (ruleset.delete and ruleset.weaken stay refused). dev-gate waits until the App's status is on dev.",
       "extra_sites": [
-        "london.live.promptugal.news"
+        "london.live.promptugal.news",
+        "london.promptugal.news"
       ],
-      "extra_sites_note": "Sites outside *.agent.promptugal.news that pages.set_cname, pages.enforce_https and pages.nudge_certificate may set, each named here by Dinis's merge. london.live.promptugal.news: AgileCell__Data__London, Dinis in cl-6.data.london's session ~21:30 UTC 1 Dec 2026, relayed by cl-6.maestro."
+      "extra_sites_note": "Sites outside *.agent.promptugal.news that pages.set_cname, pages.enforce_https and pages.nudge_certificate may set, each named here by Dinis's merge. london.live.promptugal.news: AgileCell__Data__London, Dinis in cl-6.data.london's session ~21:30 UTC 1 Dec 2026, relayed by cl-6.maestro. london.promptugal.news: PrompTugal__News__London, Dinis in cl-6.infra's session 21:29 UTC 1 Dec 2026 (\"create the repo and domain for london.promptugal.news\").",
+      "env_note": "pages.env_dev_only: for a workflow-built site (pages_build \"workflow\"), sets its github-pages environment to custom branch policies and adds the single policy branch dev, so only dev can deploy (cl-6.security, 1 Dec 2026 21:30 UTC). It never deletes a policy."
     },
     "check-github-app": {
       "runs_on": [

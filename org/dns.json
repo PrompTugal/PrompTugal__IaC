@@ -78,6 +78,20 @@
       "exists_by": "live on 25 Nov 2026"
     },
     {
+      "name": "london.live.promptugal.news",
+      "type": "CNAME",
+      "value": "promptugal.github.io",
+      "for": "AgileCell__Data__London",
+      "added_by": "cl-6.infra, 1 Dec 2026, at Dinis's word (21:29 UTC); created only once the repository claims the domain in Pages"
+    },
+    {
+      "name": "london.promptugal.news",
+      "type": "CNAME",
+      "value": "promptugal.github.io",
+      "for": "PrompTugal__News__London",
+      "added_by": "cl-6.infra, 1 Dec 2026, at Dinis's word (21:29 UTC); created only once the repository claims the domain in Pages"
+    },
+    {
       "name": "travel.promptugal.news",
       "type": "CNAME",
       "value": "promptugal.github.io",
