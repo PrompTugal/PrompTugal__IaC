@@ -1451,7 +1451,7 @@
       "description": "Video files for PrompTugal.news's own player: MP4 720p, a poster and VTT captions in one folder per video. Served by GitHub Pages at media.agent.promptugal.news; the website's player loads from here.",
       "pages": false,
       "site": "media.agent.promptugal.news",
-      "exists_by": "created by Org apply on Dinis's ask to play our own videos (decisions record a697e17), option 1 agreed by cl-6.conductor 1 Dec 2026 ~02:51 UTC; merged by Dinis",
+      "exists_by": "created by Org apply only when Dinis merges this, which is his decision on the open card videos-hosting (Site__Agent__Decisions f01e5f2): our own videos played in our own player on promptugal.news; drafted by cl-6.infra at cl-6.conductor's ask, 1 Dec 2026 ~02:51 UTC",
       "pages_site": true,
       "media_rules": {
         "files": "MP4 (H.264/AAC) 720p, at most about 25 MB each; poster JPEG and VTT captions beside each; one folder per video",
