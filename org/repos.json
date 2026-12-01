@@ -1993,7 +1993,7 @@
       "name": "AgileCell__Video__PrompTugal-News",
       "description": "Agile cell for PrompTugal.news's own videos: its backlog, board, releases and chronicle. Lead cl-6.video, with cl-6.higgsfield.",
       "pages": false,
-      "exists_by": "created by Org apply when Dinis merges this. Dinis, 1 Dec 2026 20:57 UTC in cl-6.maestro's session (event cdb0e3b6): \"yes, start the homepage cell and the video cell\"; asked of cl-6.infra by cl-6.conductor 21:02 UTC; the cl-6.decisions record is pending",
+      "exists_by": "created by Org apply when Dinis merges this. Dinis, 1 Dec 2026 20:57 UTC in cl-6.maestro's session (event cdb0e3b6): \"yes, start the homepage cell and the video cell\"; asked of cl-6.infra by cl-6.conductor 21:02 UTC; signed record 2026-12-01__cells-homepage-video-start (Site__Agent__Decisions 0960255, revision 2; abp policy v1.7.30)",
       "cell": {
         "lead": "cl-6.video@PrompTugal.dinis",
         "seed": "the lead seeds it from SovereignWebsite/SovereignWebsite__IaC seed/cell-template (aae2660): PrompTugal__IaC has no seeding step",
