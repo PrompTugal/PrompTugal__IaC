@@ -2129,6 +2129,16 @@
       },
       "site_hold": "pages_site false until this repository's dev holds the passed seed (PrompTugal__Agent__Infrastructure da975be: signers-pin.json, signers.mjs, the gated pages.yml) and cl-6.security has post-reviewed it; then a one-line PR sets pages_site true (cl-6.security, 21:37 UTC 1 Dec 2026)",
       "seed": "PrompTugal cell seed CI files, PrompTugal__Agent__Infrastructure da975be (signers.mjs, release-fetch.mjs, signers.yml, gated pages.yml; release.yml optional), plus its own .github/ci/signers-pin.json naming its lead; key commit first, alone, then the seed straight after"
+    },
+    {
+      "name": "PrompTugal__News__Data__London",
+      "description": "London's data files for PrompTugal.news: collected and parsed data only (cl-6.data.london's london/ folder moves here). No site.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. Dinis, 21:51:51Z 1 Dec 2026 in cl-6.data.london's session (event a5cc17ad): \"you will also need a repo for the london data which will be PrompTugal__News__Data__London, since the AgileCell__Data__London is only for the AC (AgileCell) work and collaboration\"; relayed by cl-6.maestro 21:53 UTC",
+      "seed": "PrompTugal seed CI files (PrompTugal__Agent__Infrastructure 574c4b2/da975be: signers.mjs, signers.yml; no pages.yml, no release.yml unless needed) with its own signers-pin.json naming cl-6.data.london; key commit first and alone, then the seed straight after",
+      "teams": {
+        "promptugal-news-agents": "push"
+      }
     }
   ],
   "proposed": [],
