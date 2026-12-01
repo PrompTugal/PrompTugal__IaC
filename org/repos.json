@@ -2147,13 +2147,17 @@
       "exists_by": "created by Org apply when merged. Dinis, 1 Dec 2026 in cl-6.maestro's session: \"yes, the places cell structure and yes, the admin site\" (plan: SovereignWebsite/Site__Agent__Maestro__Claude__6 dev, site/factory/dinis-cruz/account-f/plans/2026-12-01-promptugal-only/places-cells-and-admin.md), relayed by cl-6.maestro ~23:01 UTC; decisions record pending",
       "cell": {
         "lead": "pending: cl-6.maestro starts each lead",
-        "seed": "PrompTugal cell seed, PrompTugal__Agent__Infrastructure da975be (no pages.yml: no site), with its own signers-pin.json; key commit first and alone, then the seed straight after",
+        "seed": "PrompTugal cell seed, PrompTugal__Agent__Infrastructure da975be with its gated pages.yml, and its own signers-pin.json; key commit first and alone, then the seed straight after",
         "cell_json": "pending the lead's cell.json: the access below is the default until it lands",
-        "site": "none"
+        "site": "places.promptugal.news, asked by Dinis in cl-6.infra's session, 1 Dec 2026"
       },
       "teams": {
         "promptugal-news-agents": "push"
-      }
+      },
+      "site": "places.promptugal.news",
+      "pages_site": false,
+      "pages_build": "workflow",
+      "site_hold": "pages_site false until this repository's dev holds the passed seed and cl-6.security has post-reviewed it; then a one-line PR turns it on (Pages from Actions, deploy from dev only)"
     },
     {
       "name": "AgileCell__Places__Norte",
@@ -2162,13 +2166,17 @@
       "exists_by": "created by Org apply when merged. Dinis, 1 Dec 2026 in cl-6.maestro's session: \"yes, the places cell structure and yes, the admin site\" (plan: SovereignWebsite/Site__Agent__Maestro__Claude__6 dev, site/factory/dinis-cruz/account-f/plans/2026-12-01-promptugal-only/places-cells-and-admin.md), relayed by cl-6.maestro ~23:01 UTC; decisions record pending",
       "cell": {
         "lead": "pending: cl-6.maestro starts each lead",
-        "seed": "PrompTugal cell seed, PrompTugal__Agent__Infrastructure da975be (no pages.yml: no site), with its own signers-pin.json; key commit first and alone, then the seed straight after",
+        "seed": "PrompTugal cell seed, PrompTugal__Agent__Infrastructure da975be with its gated pages.yml, and its own signers-pin.json; key commit first and alone, then the seed straight after",
         "cell_json": "pending the lead's cell.json: the access below is the default until it lands",
-        "site": "none"
+        "site": "norte.places.promptugal.news, asked by Dinis in cl-6.infra's session, 1 Dec 2026"
       },
       "teams": {
         "promptugal-news-agents": "push"
-      }
+      },
+      "site": "norte.places.promptugal.news",
+      "pages_site": false,
+      "pages_build": "workflow",
+      "site_hold": "pages_site false until this repository's dev holds the passed seed and cl-6.security has post-reviewed it; then a one-line PR turns it on (Pages from Actions, deploy from dev only)"
     },
     {
       "name": "AgileCell__Places__Centro",
@@ -2177,13 +2185,17 @@
       "exists_by": "created by Org apply when merged. Dinis, 1 Dec 2026 in cl-6.maestro's session: \"yes, the places cell structure and yes, the admin site\" (plan: SovereignWebsite/Site__Agent__Maestro__Claude__6 dev, site/factory/dinis-cruz/account-f/plans/2026-12-01-promptugal-only/places-cells-and-admin.md), relayed by cl-6.maestro ~23:01 UTC; decisions record pending",
       "cell": {
         "lead": "pending: cl-6.maestro starts each lead",
-        "seed": "PrompTugal cell seed, PrompTugal__Agent__Infrastructure da975be (no pages.yml: no site), with its own signers-pin.json; key commit first and alone, then the seed straight after",
+        "seed": "PrompTugal cell seed, PrompTugal__Agent__Infrastructure da975be with its gated pages.yml, and its own signers-pin.json; key commit first and alone, then the seed straight after",
         "cell_json": "pending the lead's cell.json: the access below is the default until it lands",
-        "site": "none"
+        "site": "centro.places.promptugal.news, asked by Dinis in cl-6.infra's session, 1 Dec 2026"
       },
       "teams": {
         "promptugal-news-agents": "push"
-      }
+      },
+      "site": "centro.places.promptugal.news",
+      "pages_site": false,
+      "pages_build": "workflow",
+      "site_hold": "pages_site false until this repository's dev holds the passed seed and cl-6.security has post-reviewed it; then a one-line PR turns it on (Pages from Actions, deploy from dev only)"
     },
     {
       "name": "AgileCell__Places__Lisboa-e-Vale-do-Tejo",
@@ -2192,13 +2204,17 @@
       "exists_by": "created by Org apply when merged. Dinis, 1 Dec 2026 in cl-6.maestro's session: \"yes, the places cell structure and yes, the admin site\" (plan: SovereignWebsite/Site__Agent__Maestro__Claude__6 dev, site/factory/dinis-cruz/account-f/plans/2026-12-01-promptugal-only/places-cells-and-admin.md), relayed by cl-6.maestro ~23:01 UTC; decisions record pending",
       "cell": {
         "lead": "pending: cl-6.maestro starts each lead",
-        "seed": "PrompTugal cell seed, PrompTugal__Agent__Infrastructure da975be (no pages.yml: no site), with its own signers-pin.json; key commit first and alone, then the seed straight after",
+        "seed": "PrompTugal cell seed, PrompTugal__Agent__Infrastructure da975be with its gated pages.yml, and its own signers-pin.json; key commit first and alone, then the seed straight after",
         "cell_json": "pending the lead's cell.json: the access below is the default until it lands",
-        "site": "none"
+        "site": "lisboa-e-vale-do-tejo.places.promptugal.news, asked by Dinis in cl-6.infra's session, 1 Dec 2026"
       },
       "teams": {
         "promptugal-news-agents": "push"
-      }
+      },
+      "site": "lisboa-e-vale-do-tejo.places.promptugal.news",
+      "pages_site": false,
+      "pages_build": "workflow",
+      "site_hold": "pages_site false until this repository's dev holds the passed seed and cl-6.security has post-reviewed it; then a one-line PR turns it on (Pages from Actions, deploy from dev only)"
     },
     {
       "name": "AgileCell__Places__Alentejo",
@@ -2207,13 +2223,17 @@
       "exists_by": "created by Org apply when merged. Dinis, 1 Dec 2026 in cl-6.maestro's session: \"yes, the places cell structure and yes, the admin site\" (plan: SovereignWebsite/Site__Agent__Maestro__Claude__6 dev, site/factory/dinis-cruz/account-f/plans/2026-12-01-promptugal-only/places-cells-and-admin.md), relayed by cl-6.maestro ~23:01 UTC; decisions record pending",
       "cell": {
         "lead": "pending: cl-6.maestro starts each lead",
-        "seed": "PrompTugal cell seed, PrompTugal__Agent__Infrastructure da975be (no pages.yml: no site), with its own signers-pin.json; key commit first and alone, then the seed straight after",
+        "seed": "PrompTugal cell seed, PrompTugal__Agent__Infrastructure da975be with its gated pages.yml, and its own signers-pin.json; key commit first and alone, then the seed straight after",
         "cell_json": "pending the lead's cell.json: the access below is the default until it lands",
-        "site": "none"
+        "site": "alentejo.places.promptugal.news, asked by Dinis in cl-6.infra's session, 1 Dec 2026"
       },
       "teams": {
         "promptugal-news-agents": "push"
-      }
+      },
+      "site": "alentejo.places.promptugal.news",
+      "pages_site": false,
+      "pages_build": "workflow",
+      "site_hold": "pages_site false until this repository's dev holds the passed seed and cl-6.security has post-reviewed it; then a one-line PR turns it on (Pages from Actions, deploy from dev only)"
     },
     {
       "name": "AgileCell__Places__Algarve",
@@ -2222,13 +2242,17 @@
       "exists_by": "created by Org apply when merged. Dinis, 1 Dec 2026 in cl-6.maestro's session: \"yes, the places cell structure and yes, the admin site\" (plan: SovereignWebsite/Site__Agent__Maestro__Claude__6 dev, site/factory/dinis-cruz/account-f/plans/2026-12-01-promptugal-only/places-cells-and-admin.md), relayed by cl-6.maestro ~23:01 UTC; decisions record pending",
       "cell": {
         "lead": "pending: cl-6.maestro starts each lead",
-        "seed": "PrompTugal cell seed, PrompTugal__Agent__Infrastructure da975be (no pages.yml: no site), with its own signers-pin.json; key commit first and alone, then the seed straight after",
+        "seed": "PrompTugal cell seed, PrompTugal__Agent__Infrastructure da975be with its gated pages.yml, and its own signers-pin.json; key commit first and alone, then the seed straight after",
         "cell_json": "pending the lead's cell.json: the access below is the default until it lands",
-        "site": "none"
+        "site": "algarve.places.promptugal.news, asked by Dinis in cl-6.infra's session, 1 Dec 2026"
       },
       "teams": {
         "promptugal-news-agents": "push"
-      }
+      },
+      "site": "algarve.places.promptugal.news",
+      "pages_site": false,
+      "pages_build": "workflow",
+      "site_hold": "pages_site false until this repository's dev holds the passed seed and cl-6.security has post-reviewed it; then a one-line PR turns it on (Pages from Actions, deploy from dev only)"
     },
     {
       "name": "PrompTugal__Admin__Site",
