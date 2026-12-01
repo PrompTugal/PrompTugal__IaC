@@ -2095,6 +2095,24 @@
         }
       ],
       "rulesets_note": "video-tags: a video-v* tag, once pushed, can never be moved or deleted (organisation admins only), so a draft release always points at the commit that was signed and reviewed"
+    },
+    {
+      "name": "AgileCell__Data__London",
+      "description": "Agile cell for London's data: collection, parsing and visualisation, published at london.live.promptugal.news.",
+      "pages": false,
+      "site": "london.live.promptugal.news",
+      "pages_site": false,
+      "exists_by": "created by Org apply when Dinis merges this. Dinis, 1 Dec 2026 in cl-6.data.london's session: event 5327cfd0 at 21:24:10Z (\"we need a london repository ... london.live.promptugal.news ... ask the maestro to create a AC\") and cca27ca9 at 21:25:04Z, relayed by cl-6.maestro; decisions record pending",
+      "cell": {
+        "lead": "pending: the lead session is with Dinis (cl-6.maestro)",
+        "seed": "PrompTugal cell seed, PrompTugal__Agent__Infrastructure da975be, with its gated pages.yml",
+        "cell_json": "pending the lead's cell.json",
+        "site_note": "The site is held: pages_site false, so no Pages, no custom domain and no DNS record yet (cl-6.security, 21:27 UTC). When cl-6.security passes the seed's gated pages.yml (PrompTugal__Agent__Infrastructure da975be), a small PR sets pages_site true and adds the CNAME; Org apply then enables Pages with build_type workflow (pages_build), never from a branch."
+      },
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "pages_build": "workflow"
     }
   ],
   "proposed": [],

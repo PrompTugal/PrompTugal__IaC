@@ -3,11 +3,11 @@
 // Never deletes, transfers, archives, renames or changes visibility.
 import { readFileSync } from 'node:fs';
 import { gh } from './github.mjs';
-import { load, checkActions } from './abp.mjs';
+import { load, checkActions, siteAllowed } from './abp.mjs';
 import { wanted, SETTINGS } from './org-plan.mjs';
 
 const p = JSON.parse(readFileSync(process.argv[2], 'utf8'));
-const refused = checkActions(load(), p);
+const policy = load(), refused = checkActions(policy, p);
 if (refused.length) { console.error(refused.join('\n')); process.exit(1); }
 const org = JSON.parse(readFileSync('org/repos.json', 'utf8'));
 const spec = Object.fromEntries(wanted(org).map((r) => [r.name, r]));
@@ -25,19 +25,20 @@ for (const a of p.actions) {
     const repo = await gh('GET', base); const ref = await gh('GET', `${base}/git/ref/heads/${repo.data.default_branch}`);
     must(await gh('POST', `${base}/git/refs`, { ref: 'refs/heads/dev', sha: ref.data.object.sha }), `dev branch ${a.target}`, [201, 422]);
   } else if (a.action === 'repo.set_default_branch') must(await gh('PATCH', base, { default_branch: 'dev' }), `default branch dev ${a.target}`);
-  else if (a.action === 'pages.enable') must(await gh('POST', `${base}/pages`, { source: { branch: 'dev', path: '/' } }), `pages ${a.target} (from dev)`, [201, 409]);
+  // pages_build "workflow": Pages from GitHub Actions (the repository's own gated pages.yml), never from a branch.
+  else if (a.action === 'pages.enable') must(await gh('POST', `${base}/pages`, r.pages_build === 'workflow' ? { build_type: 'workflow' } : { source: { branch: 'dev', path: '/' } }), `pages ${a.target} (${r.pages_build === 'workflow' ? 'from its workflow' : 'from dev'})`, [201, 409]);
   else if (a.action === 'pages.set_cname') {
     // Only the site its own entry names, never a domain outside the zone the policy lists.
-    if (a.cname !== r.site || !/\.agent\.promptugal\.news$/.test(r.site)) throw new Error(`${a.target}: custom domain ${a.cname} is not its site`);
+    if (a.cname !== r.site || !siteAllowed(r.site, policy)) throw new Error(`${a.target}: custom domain ${a.cname} is not its site`);
     must(await gh('PUT', `${base}/pages`, { cname: r.site }), `custom domain ${r.site} on ${a.target}`);
   }
   else if (a.action === 'pages.enforce_https') {
-    if (a.cname !== r.site || !/\.agent\.promptugal\.news$/.test(r.site)) throw new Error(`${a.target}: ${a.cname} is not its site`);
+    if (a.cname !== r.site || !siteAllowed(r.site, policy)) throw new Error(`${a.target}: ${a.cname} is not its site`);
     must(await gh('PUT', `${base}/pages`, { cname: r.site, https_enforced: true }), `HTTPS enforced on ${r.site}`);
   }
   else if (a.action === 'pages.nudge_certificate') {
     // Clear the domain and set the same one again: GitHub re-checks DNS and requests the certificate.
-    if (a.cname !== r.site || !/\.agent\.promptugal\.news$/.test(r.site)) throw new Error(`${a.target}: ${a.cname} is not its site`);
+    if (a.cname !== r.site || !siteAllowed(r.site, policy)) throw new Error(`${a.target}: ${a.cname} is not its site`);
     // Whatever happens to the clear, always set the domain back, so the name is never left without its site
     // (a CNAME to GitHub Pages with no site claiming it could be taken over). Run 45743207403: a clear returned HTTP 500.
     const cleared = await gh('PUT', `${base}/pages`, { cname: null });

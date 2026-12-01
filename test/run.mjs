@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
-import { load, validate, validateRepos, checkActions, glob } from '../build/abp.mjs';
+import { load, validate, validateRepos, checkActions, glob, siteAllowed } from '../build/abp.mjs';
 import { plan } from '../build/org-plan.mjs';
 import { plan as dnsPlan, validateDns } from '../build/dns-plan.mjs';
 import { unclaimed } from '../build/dns-unclaimed.mjs';
@@ -61,7 +61,9 @@ t('a home with a site gets Pages and its own domain', () => {
   const acts = plan(org, l).actions.filter((a) => a.target === r.name);
   assert.deepEqual(acts.map((a) => a.action), ['pages.enable', 'pages.set_cname']); assert.equal(acts[1].cname, r.site);
 });
-t('every site is under agent.promptugal.news', () => { for (const r of org.repos.filter((x) => x.pages_site)) assert.match(r.site, /^(([a-z0-9-]+\.)?[a-z0-9-]+\.place|[a-z0-9-]+)\.agent\.promptugal\.news$/, r.name); });
+t('every site is under agent.promptugal.news, or named in extra_sites', () => { const extra = policy.pipelines['org-apply'].extra_sites; for (const r of org.repos.filter((x) => x.pages_site)) if (!extra.includes(r.site)) assert.match(r.site, /^(([a-z0-9-]+\.)?[a-z0-9-]+\.place|[a-z0-9-]+)\.agent\.promptugal\.news$/, r.name); });
+t('pages_build workflow is only ever "workflow", and Org apply enables it from Actions', () => { for (const r of org.repos) if ('pages_build' in r) assert.equal(r.pages_build, 'workflow', r.name); assert.match(readFileSync('build/org-apply.mjs', 'utf8'), /pages_build === 'workflow' \? \{ build_type: 'workflow' \}/); });
+t('siteAllowed: agent sites and exactly the named extra sites, nothing else', () => { assert.ok(siteAllowed('x.agent.promptugal.news', policy)); assert.ok(siteAllowed('london.live.promptugal.news', policy)); for (const s of ['promptugal.news', 'paris.live.promptugal.news', 'london.live.promptugal.news.evil.com', 'x.agent.promptugal.news.evil.com', null]) assert.ok(!siteAllowed(s, policy), String(s)); });
 t('a home without the agents team gets push, never more', () => {
   const r = org.repos.find((x) => x.teams); const l = live(); l[r.name] = { ...l[r.name], teams: {} };
   const acts = plan(org, l).actions.filter((a) => a.target === r.name);
