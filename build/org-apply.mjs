@@ -25,7 +25,8 @@ for (const a of p.actions) {
     const repo = await gh('GET', base); const ref = await gh('GET', `${base}/git/ref/heads/${repo.data.default_branch}`);
     must(await gh('POST', `${base}/git/refs`, { ref: 'refs/heads/dev', sha: ref.data.object.sha }), `dev branch ${a.target}`, [201, 422]);
   } else if (a.action === 'repo.set_default_branch') must(await gh('PATCH', base, { default_branch: 'dev' }), `default branch dev ${a.target}`);
-  else if (a.action === 'pages.enable') must(await gh('POST', `${base}/pages`, { source: { branch: 'dev', path: '/' } }), `pages ${a.target} (from dev)`, [201, 409]);
+  // pages_build "workflow": Pages from GitHub Actions (the repository's own gated pages.yml), never from a branch.
+  else if (a.action === 'pages.enable') must(await gh('POST', `${base}/pages`, r.pages_build === 'workflow' ? { build_type: 'workflow' } : { source: { branch: 'dev', path: '/' } }), `pages ${a.target} (${r.pages_build === 'workflow' ? 'from its workflow' : 'from dev'})`, [201, 409]);
   else if (a.action === 'pages.set_cname') {
     // Only the site its own entry names, never a domain outside the zone the policy lists.
     if (a.cname !== r.site || !siteAllowed(r.site, policy)) throw new Error(`${a.target}: custom domain ${a.cname} is not its site`);
