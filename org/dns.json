@@ -5,6 +5,13 @@
   "source": "Zone ID from Dinis, 25 Nov 2026 ~23:50 UTC in cl-6.infra's session. Records as public DNS answered at 23:55 UTC (dns.google).",
   "records": [
     {
+      "name": "admin.promptugal.news",
+      "type": "CNAME",
+      "value": "promptugal.github.io",
+      "for": "PrompTugal__Admin__Site",
+      "added_by": "cl-6.infra, 1 Dec 2026 (Dinis via cl-6.maestro); created only once the repository claims the domain in Pages, which waits for its site to be turned on"
+    },
+    {
       "name": "www.promptugal.news",
       "type": "CNAME",
       "value": "promptugal.github.io",
