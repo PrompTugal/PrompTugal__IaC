@@ -2099,9 +2099,9 @@
     {
       "name": "AgileCell__Data__London",
       "description": "Agile cell for London's data: collection, parsing and visualisation, published at london.live.promptugal.news.",
-      "pages": true,
+      "pages": false,
       "site": "london.live.promptugal.news",
-      "pages_site": true,
+      "pages_site": false,
       "exists_by": "created by Org apply when Dinis merges this. Dinis, 1 Dec 2026 in cl-6.data.london's session: event 5327cfd0 at 21:24:10Z (\"we need a london repository ... london.live.promptugal.news ... ask the maestro to create a AC\") and cca27ca9 at 21:25:04Z, relayed by cl-6.maestro; decisions record pending",
       "cell": {
         "lead": "pending: the lead session is with Dinis (cl-6.maestro)",
@@ -2112,20 +2112,23 @@
       "teams": {
         "promptugal-news-agents": "push"
       },
-      "pages_build": "workflow"
+      "pages_build": "workflow",
+      "site_hold": "pages_site false until this repository's dev holds the passed seed (PrompTugal__Agent__Infrastructure da975be: signers-pin.json, signers.mjs, the gated pages.yml) and cl-6.security has post-reviewed it; then a one-line PR sets pages_site true (cl-6.security, 21:37 UTC 1 Dec 2026)"
     },
     {
       "name": "PrompTugal__News__London",
       "description": "London on PrompTugal.news: the London section site at london.promptugal.news.",
-      "pages": true,
+      "pages": false,
       "site": "london.promptugal.news",
-      "pages_site": true,
+      "pages_site": false,
       "pages_build": "workflow",
       "exists_by": "created by Org apply at Dinis's word in cl-6.infra's session, 21:29 UTC 1 Dec 2026: \"can you also create the repo and domain for london.promptugal.news\"",
       "site_note": "Pages from GitHub Actions only, from a gated pages.yml like the cell seed's (PrompTugal__Agent__Infrastructure da975be): published only after the pinned signers check passes on that exact dev commit; the github-pages environment deploys from dev only. Its lead and keys follow from cl-6.maestro.",
       "teams": {
         "promptugal-news-agents": "push"
-      }
+      },
+      "site_hold": "pages_site false until this repository's dev holds the passed seed (PrompTugal__Agent__Infrastructure da975be: signers-pin.json, signers.mjs, the gated pages.yml) and cl-6.security has post-reviewed it; then a one-line PR sets pages_site true (cl-6.security, 21:37 UTC 1 Dec 2026)",
+      "seed": "PrompTugal cell seed CI files, PrompTugal__Agent__Infrastructure da975be (signers.mjs, release-fetch.mjs, signers.yml, gated pages.yml; release.yml optional), plus its own .github/ci/signers-pin.json naming its lead; key commit first, alone, then the seed straight after"
     }
   ],
   "proposed": [],

@@ -64,11 +64,12 @@ t('a home with a site gets Pages and its own domain', () => {
 t('every site is under agent.promptugal.news, or named in extra_sites', () => { const extra = policy.pipelines['org-apply'].extra_sites; for (const r of org.repos.filter((x) => x.pages_site)) if (!extra.includes(r.site)) assert.match(r.site, /^(([a-z0-9-]+\.)?[a-z0-9-]+\.place|[a-z0-9-]+)\.agent\.promptugal\.news$/, r.name); });
 t('pages_build workflow is only ever "workflow", and Org apply enables it from Actions', () => { for (const r of org.repos) if ('pages_build' in r) assert.equal(r.pages_build, 'workflow', r.name); assert.match(readFileSync('build/org-apply.mjs', 'utf8'), /pages_build === 'workflow' \? \{ build_type: 'workflow' \}/); });
 t('a workflow-built site gets a dev-only github-pages environment, and devOnly is exact', () => {
-  const l = live(); delete l['AgileCell__Data__London']; const acts = plan(org, l).actions.filter((a) => a.target === 'AgileCell__Data__London').map((a) => a.action);
-  assert.ok(acts.indexOf('pages.env_dev_only') > acts.indexOf('pages.enable'), acts.join());
   assert.ok(devOnly({ custom_branch_policies: true, protected_branches: false }, [{ name: 'dev', type: 'branch' }]));
   for (const [d, p] of [[null, []], [{ custom_branch_policies: false, protected_branches: true }, []], [{ custom_branch_policies: true, protected_branches: false }, [{ name: 'dev' }, { name: 'main' }]], [{ custom_branch_policies: true, protected_branches: false }, [{ name: 'dev', type: 'tag' }]], [{ custom_branch_policies: true, protected_branches: false }, []]]) assert.ok(!devOnly(d, p), JSON.stringify([d, p]));
-  for (const r of org.repos.filter((x) => x.pages_build === 'workflow')) assert.ok(r.pages_site && r.pages, r.name);
+  for (const r of org.repos.filter((x) => x.pages_build === 'workflow')) assert.equal(!!r.pages_site, !!r.pages, r.name);
+  const held = JSON.parse(JSON.stringify(org)); const x = held.repos.find((r) => r.name === 'AgileCell__Data__London'); x.pages_site = true; x.pages = true;
+  const l2 = live(); delete l2['AgileCell__Data__London']; const a2 = plan(held, l2).actions.filter((a) => a.target === 'AgileCell__Data__London').map((a) => a.action);
+  assert.ok(a2.indexOf('pages.env_dev_only') > a2.indexOf('pages.enable'), a2.join());
 });
 t('siteAllowed: agent sites and exactly the named extra sites, nothing else', () => { assert.ok(siteAllowed('x.agent.promptugal.news', policy)); assert.ok(siteAllowed('london.live.promptugal.news', policy)); assert.ok(siteAllowed('london.promptugal.news', policy)); for (const s of ['promptugal.news', 'paris.live.promptugal.news', 'london.live.promptugal.news.evil.com', 'x.agent.promptugal.news.evil.com', null]) assert.ok(!siteAllowed(s, policy), String(s)); });
 t('a home without the agents team gets push, never more', () => {
