@@ -2099,20 +2099,33 @@
     {
       "name": "AgileCell__Data__London",
       "description": "Agile cell for London's data: collection, parsing and visualisation, published at london.live.promptugal.news.",
-      "pages": false,
+      "pages": true,
       "site": "london.live.promptugal.news",
-      "pages_site": false,
+      "pages_site": true,
       "exists_by": "created by Org apply when Dinis merges this. Dinis, 1 Dec 2026 in cl-6.data.london's session: event 5327cfd0 at 21:24:10Z (\"we need a london repository ... london.live.promptugal.news ... ask the maestro to create a AC\") and cca27ca9 at 21:25:04Z, relayed by cl-6.maestro; decisions record pending",
       "cell": {
         "lead": "pending: the lead session is with Dinis (cl-6.maestro)",
         "seed": "PrompTugal cell seed, PrompTugal__Agent__Infrastructure da975be, with its gated pages.yml",
         "cell_json": "pending the lead's cell.json",
-        "site_note": "The site is held: pages_site false, so no Pages, no custom domain and no DNS record yet (cl-6.security, 21:27 UTC). When cl-6.security passes the seed's gated pages.yml (PrompTugal__Agent__Infrastructure da975be), a small PR sets pages_site true and adds the CNAME; Org apply then enables Pages with build_type workflow (pages_build), never from a branch."
+        "site_note": "Pages from GitHub Actions only (pages_build workflow): the cell's gated pages.yml from the seed (PrompTugal__Agent__Infrastructure da975be) publishes site/ only after the pinned signers check passes on that exact dev commit, and Org apply limits the github-pages environment to dev (pages.env_dev_only). Turned on at Dinis's word, 21:29 UTC 1 Dec 2026 in cl-6.infra's session (\"can you create that new data site for london\")."
       },
       "teams": {
         "promptugal-news-agents": "push"
       },
       "pages_build": "workflow"
+    },
+    {
+      "name": "PrompTugal__News__London",
+      "description": "London on PrompTugal.news: the London section site at london.promptugal.news.",
+      "pages": true,
+      "site": "london.promptugal.news",
+      "pages_site": true,
+      "pages_build": "workflow",
+      "exists_by": "created by Org apply at Dinis's word in cl-6.infra's session, 21:29 UTC 1 Dec 2026: \"can you also create the repo and domain for london.promptugal.news\"",
+      "site_note": "Pages from GitHub Actions only, from a gated pages.yml like the cell seed's (PrompTugal__Agent__Infrastructure da975be): published only after the pinned signers check passes on that exact dev commit; the github-pages environment deploys from dev only. Its lead and keys follow from cl-6.maestro.",
+      "teams": {
+        "promptugal-news-agents": "push"
+      }
     }
   ],
   "proposed": [],
