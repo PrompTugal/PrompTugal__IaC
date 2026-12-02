@@ -103,9 +103,10 @@
         "centro.places.promptugal.news",
         "lisboa-e-vale-do-tejo.places.promptugal.news",
         "alentejo.places.promptugal.news",
-        "algarve.places.promptugal.news"
+        "algarve.places.promptugal.news",
+        "admin.promptugal.news"
       ],
-      "extra_sites_note": "Sites outside *.agent.promptugal.news that pages.set_cname, pages.enforce_https and pages.nudge_certificate may set, each named here by Dinis's merge. london.live.promptugal.news: AgileCell__Data__London, Dinis in cl-6.data.london's session ~21:30 UTC 1 Dec 2026, relayed by cl-6.maestro. london.promptugal.news: PrompTugal__News__London, Dinis in cl-6.infra's session 21:29 UTC 1 Dec 2026 (\"create the repo and domain for london.promptugal.news\"). places.promptugal.news and norte, centro, lisboa-e-vale-do-tejo, alentejo and algarve .places.promptugal.news: the places cells, Dinis in cl-6.infra's session 1 Dec 2026 (\"each of these ... has a website and repo\").",
+      "extra_sites_note": "Sites outside *.agent.promptugal.news that pages.set_cname, pages.enforce_https and pages.nudge_certificate may set, each named here by Dinis's merge. london.live.promptugal.news: AgileCell__Data__London, Dinis in cl-6.data.london's session ~21:30 UTC 1 Dec 2026, relayed by cl-6.maestro. london.promptugal.news: PrompTugal__News__London, Dinis in cl-6.infra's session 21:29 UTC 1 Dec 2026 (\"create the repo and domain for london.promptugal.news\"). places.promptugal.news and norte, centro, lisboa-e-vale-do-tejo, alentejo and algarve .places.promptugal.news: the places cells, Dinis in cl-6.infra's session 1 Dec 2026 (\"each of these ... has a website and repo\"). admin.promptugal.news: PrompTugal__Admin__Site, Dinis in cl-6.maestro's session 1 Dec 2026 (\"yes, the admin site\"), relayed ~23:01 UTC.",
       "env_note": "pages.env_dev_only: for a workflow-built site (pages_build \"workflow\"), sets its github-pages environment to custom branch policies and adds the single policy branch dev, so only dev can deploy (cl-6.security, 1 Dec 2026 21:30 UTC). It never deletes a policy."
     },
     "check-github-app": {

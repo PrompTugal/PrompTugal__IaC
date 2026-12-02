@@ -2253,6 +2253,20 @@
       "pages_site": false,
       "pages_build": "workflow",
       "site_hold": "pages_site false until this repository's dev holds the passed seed and cl-6.security has post-reviewed it; then a one-line PR turns it on (Pages from Actions, deploy from dev only)"
+    },
+    {
+      "name": "PrompTugal__Admin__Site",
+      "description": "The PrompTugal.news admin site: session and agent status, never transcripts. At admin.promptugal.news.",
+      "pages": false,
+      "site": "admin.promptugal.news",
+      "pages_site": false,
+      "pages_build": "workflow",
+      "exists_by": "created by Org apply when merged. Dinis, 1 Dec 2026 in cl-6.maestro's session: \"yes, the places cell structure and yes, the admin site\" (plan places-cells-and-admin.md), relayed by cl-6.maestro ~23:01 UTC; decisions record pending",
+      "site_hold": "pages_site false until (1) cl-6.security rules on exposure (public, private or sign-in: Org apply makes only public repositories, and GitHub Pages on a public repository is public to anyone; a sign-in needs another host) and (2) dev holds the passed seed with its gated pages.yml and cl-6.security has post-reviewed it; then a one-line PR turns it on, deployed from dev only (pages.env_dev_only)",
+      "seed": "PrompTugal cell seed CI files, PrompTugal__Agent__Infrastructure da975be (signers.mjs, signers.yml, gated pages.yml), with its own signers-pin.json naming its lead",
+      "teams": {
+        "promptugal-news-agents": "push"
+      }
     }
   ],
   "proposed": [],
