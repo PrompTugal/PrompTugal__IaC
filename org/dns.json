@@ -682,6 +682,48 @@
       "value": "promptugal.github.io",
       "for": "PrompTugal__Agent__Translator",
       "added_by": "cl-6.infra, 26 Nov 2026, after Org apply set this custom domain on the repository"
+    },
+    {
+      "name": "places.promptugal.news",
+      "type": "CNAME",
+      "value": "promptugal.github.io",
+      "for": "AgileCell__Places__PrompTugal",
+      "added_by": "cl-6.infra, 1 Dec 2026 (Dinis in cl-6.infra's session); created only once the repository claims the domain, which waits for its site to be turned on"
+    },
+    {
+      "name": "norte.places.promptugal.news",
+      "type": "CNAME",
+      "value": "promptugal.github.io",
+      "for": "AgileCell__Places__Norte",
+      "added_by": "cl-6.infra, 1 Dec 2026 (Dinis in cl-6.infra's session); created only once the repository claims the domain, which waits for its site to be turned on"
+    },
+    {
+      "name": "centro.places.promptugal.news",
+      "type": "CNAME",
+      "value": "promptugal.github.io",
+      "for": "AgileCell__Places__Centro",
+      "added_by": "cl-6.infra, 1 Dec 2026 (Dinis in cl-6.infra's session); created only once the repository claims the domain, which waits for its site to be turned on"
+    },
+    {
+      "name": "lisboa-e-vale-do-tejo.places.promptugal.news",
+      "type": "CNAME",
+      "value": "promptugal.github.io",
+      "for": "AgileCell__Places__Lisboa-e-Vale-do-Tejo",
+      "added_by": "cl-6.infra, 1 Dec 2026 (Dinis in cl-6.infra's session); created only once the repository claims the domain, which waits for its site to be turned on"
+    },
+    {
+      "name": "alentejo.places.promptugal.news",
+      "type": "CNAME",
+      "value": "promptugal.github.io",
+      "for": "AgileCell__Places__Alentejo",
+      "added_by": "cl-6.infra, 1 Dec 2026 (Dinis in cl-6.infra's session); created only once the repository claims the domain, which waits for its site to be turned on"
+    },
+    {
+      "name": "algarve.places.promptugal.news",
+      "type": "CNAME",
+      "value": "promptugal.github.io",
+      "for": "AgileCell__Places__Algarve",
+      "added_by": "cl-6.infra, 1 Dec 2026 (Dinis in cl-6.infra's session); created only once the repository claims the domain, which waits for its site to be turned on"
     }
   ],
   "removed": [
