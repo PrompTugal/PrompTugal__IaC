@@ -327,6 +327,13 @@
       "added_by": "cl-6.infra, 1 Dec 2026, with the repository (open card videos-hosting, f01e5f2; Dinis's merge decides)"
     },
     {
+      "name": "search.agent.promptugal.news",
+      "type": "CNAME",
+      "value": "promptugal.github.io",
+      "for": "PrompTugal__Agent__Search",
+      "added_by": "cl-6.infra, 2 Dec 2026, with the repository; created once the repository claims the domain"
+    },
+    {
       "name": "strikes.london.place.agent.promptugal.news",
       "type": "CNAME",
       "value": "promptugal.github.io",

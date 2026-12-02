@@ -1180,6 +1180,18 @@
       }
     },
     {
+      "name": "PrompTugal__Agent__Search",
+      "description": "Home and data of the search agent of PrompTugal.news (cl-6.search@PrompTugal.dinis): its key, area, state, site and the dated, sourced records it makes from search results.",
+      "pages": false,
+      "site": "search.agent.promptugal.news",
+      "exists_by": "created by Org apply when merged. Dinis in cl-6.infra's session, 2 Dec 2026: \"when asked please create PrompTugal__Agent__Search\"; asked by cl-6.maestro ~01:33 UTC after Dinis in its session: \"yes, go ahead with cl-6.search as proposed\"; record 2026-12-02__search-start (cl-6.decisions 33e37c4)",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false until cl-6.search's own key is published first and alone in this home and cl-6.security has post-reviewed it; then a one-line PR turns the site on (cl-6.security on #48, 2 Dec 2026). No Vertex AI Search credential or GCP grant ever goes in this repository."
+    },
+    {
       "name": "PrompTugal__Agent__Security",
       "description": "Home of PrompTugal.news's security agent (reviews, HOLD): its key, area, state and site.",
       "pages": false,
