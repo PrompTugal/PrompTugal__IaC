@@ -1192,6 +1192,27 @@
       "site_hold": "pages_site false until cl-6.search's own key is published first and alone in this home and cl-6.security has post-reviewed it; then a one-line PR turns the site on (cl-6.security on #48, 2 Dec 2026). No Vertex AI Search credential or GCP grant ever goes in this repository."
     },
     {
+      "name": "PrompTugal__Agent__Reader",
+      "description": "Home and data of the reader agent of PrompTugal.news (cl-6.reader@PrompTugal.dinis): its key, area, state and the lets/<town>/ week folders it reads from reusable sources (class A only, licence per item; the Editor's batch-2 plan, PrompTugal__Agent__Editor f8842cf).",
+      "pages": false,
+      "model": "sonnet",
+      "exists_by": "created by Org apply when merged. Dinis in cl-6.maestro's session, 2 Dec 2026 12:04:15Z: \"start cl-6.reader on Sonnet, its own home, for the batch 2 pass\"; asked by cl-6.maestro 2 Dec 2026 12:05 UTC; Dinis told cl-6.infra in its session to open this PR (\"yes, open it\"). First commit: cl-6.reader's own key, alone.",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      }
+    },
+    {
+      "name": "PrompTugal__Agent__Site",
+      "description": "Home of the site agent of PrompTugal.news (cl-6.site@PrompTugal.dinis): its key, area and state; it builds the pages other than the homepage, which stays with cl-6.homepage.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. Dinis in cl-6.maestro's session, 2 Dec 2026 12:04:51Z: \"also I think we need a c-6-.site which is focused on the rest of the site and c-6-.homepage stays focused on the home page\" (name confirmed as cl-6.site by Dinis in cl-6.infra's session); asked by cl-6.maestro 2 Dec 2026 12:05 UTC; Dinis told cl-6.infra in its session to open this PR (\"yes, open it, cl-6.site is right\"). First commit: cl-6.site's own key, alone.",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      }
+    },
+    {
       "name": "PrompTugal__Agent__Security",
       "description": "Home of PrompTugal.news's security agent (reviews, HOLD): its key, area, state and site.",
       "pages": false,
