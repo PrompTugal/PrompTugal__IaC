@@ -2189,14 +2189,15 @@
     },
     {
       "name": "AgileCell__Sites__PrompTugal-Sources",
-      "description": "Agile cell for PrompTugal.news's sources: its home and its site showing, per region, every source we use, its raw materials and JSON, where each is stored and what we extract. No site, deploy, secrets or environments yet.",
-      "pages": false,
+      "description": "Agile cell for PrompTugal.news's sources: its home and its site showing, per region, every source we use, its raw materials and JSON, where each is stored and what we extract. GitHub Pages from its gated workflow on the default github.io address; no custom domain, secrets or other environments.",
+      "pages": true,
       "exists_by": "created by Org apply when merged. Dinis in cl-6.maestro's session, 3 Dec 2026 ~01:20 UTC, relayed by cl-6.maestro: \"I feel like I need a page, and we need a page to show us per region every single one of our sources. In fact, we have a cell for this because I think that is enough work for a cell ... you need a cell that has a designer, has a website\"; Dinis in cl-6.infra's session, 3 Dec 2026 ~01:20 UTC: \"yes, open it\".",
-      "pages_site": false,
+      "pages_site": true,
+      "pages_build": "workflow",
       "teams": {
         "promptugal-news-agents": "push"
       },
-      "site_hold": "pages_site false until its seed is in dev and cl-6.security@PrompTugal.dinis has post-reviewed it; then a one-line PR names its site and turns it on. No agent commit before the signed-commit gate and a security-checked keys.json."
+      "site_hold": "released by this PR (asked by cl-6.sources, 3 Dec 2026): its seed 0e7b751 and site 4d9aa2f are on dev; Pages from its gated pages.yml (abp P66, for cl-6.security), default github.io address only, deployed from dev only. A custom domain needs its own PR. No raw bodies on the page; raw materials stay in the vault."
     },
     {
       "name": "AgileCell__Data__London",
