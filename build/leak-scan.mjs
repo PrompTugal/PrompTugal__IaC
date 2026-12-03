@@ -108,9 +108,10 @@ export function scanText(path, text) {
   let body = text;
   if (DECISION_SIG.test(path) && SSH_SIG_ONLY.test(text)) return found;
   if (PUBLIC_KEY_FILES(path)) {
-    if (/private|passphrase|secret|seed/i.test(text)) add(0, 'public key file mentions a private part');
-    // Blank the allowed public key blocks, keeping line numbers.
+    // Blank the allowed public key blocks, keeping line numbers. The words are looked for outside them: base64 of a
+    // public key can contain "seed" by chance (cl-6.infra's 3 Dec 2026 encryption key does, as "sEeD").
     body = text.replace(PUBLIC_BLOCK, (b) => b.replace(/[^\n]/g, ' '));
+    if (/private|passphrase|secret|seed/i.test(body)) add(0, 'public key file mentions a private part');
   }
   body.split('\n').forEach((line, i) => {
     const n = i + 1;
