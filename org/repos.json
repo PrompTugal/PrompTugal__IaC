@@ -2063,9 +2063,10 @@
     {
       "name": "PrompTugal__News__Website",
       "description": "The v2 PrompTugal.news website, home of the website refactor cell. No deploy, secrets or environments yet; the WebSumit-Edition repository keeps serving until Dinis's switch, when domains and final names are settled.",
-      "pages": false,
+      "pages": true,
       "exists_by": "created by Org apply when merged, after Dinis has renamed the old repository. Dinis in cl-6.infra's session, 3 Dec 2026 ~01:08 UTC: \"It's both. You need a new repository for the v2, and you rename and reuse the name. So rename the current repo to PrompTugal__News__Website__WebSumit-Edition\"; and in cl-6.maestro's session, 3 Dec 2026 01:02:06Z: \"do these in parallel. So we allow the current team to keep working until we actually do the shift, because we can do everything except the domain name.\"",
-      "pages_site": false,
+      "pages_site": true,
+      "pages_build": "workflow",
       "teams": {
         "promptugal-news-agents": "push"
       }
