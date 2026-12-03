@@ -1738,9 +1738,20 @@
     },
     {
       "name": "PrompTugal__News__Library",
-      "description": "The library of PrompTugal.news: the repository that holds the information for everything. First version coming.",
+      "description": "The new PrompTugal.news Library: the collection of licensed source material, public side only (catalogue, links and sha256; raw licensed material stays in the vault). It takes library.promptugal.news as soon as its site is up.",
+      "pages": false,
+      "exists_by": "created by Org apply on 3 Dec 2026 02:20 UTC (run 47018610078, on #55's merge) after Dinis renamed the old repository; Dinis in cl-6.infra's session, 3 Dec 2026 ~02:19 UTC: \"Yes, but library.promptugal.news should be pointing to the new site as soon as the site is up.\".",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false until its lead's key (first and alone, gate shape {\"agent\",\"session\",\"ssh\"}) and seed are in dev and cl-6.security@PrompTugal.dinis has post-reviewed it. Then library.promptugal.news moves here: Dinis removes the custom domain from PrompTugal__News__Library__WebSumit-Edition in GitHub (Org apply never unsets a domain), and a one-line PR sets it here."
+    },
+    {
+      "name": "PrompTugal__News__Library__WebSumit-Edition",
+      "description": "The first PrompTugal.news library (Web Summit Lisbon 2026 collection), formerly PrompTugal__News__Library. It keeps library.promptugal.news and its Pages until the new PrompTugal__News__Library site is up.",
       "pages": true,
-      "exists_by": "live on 25 Nov 2026",
+      "exists_by": "live on 25 Nov 2026 as PrompTugal__News__Library; renamed by Dinis in GitHub (Org apply never renames). Dinis in cl-6.infra's session, 3 Dec 2026 ~02:17 UTC: \"done https://github.com/PrompTugal/PrompTugal__News__Library__WebSumit-Edition\"",
       "teams": {
         "promptugal-news-agents": "push"
       },
