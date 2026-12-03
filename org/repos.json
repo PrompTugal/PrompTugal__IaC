@@ -2050,19 +2050,20 @@
     },
     {
       "name": "PrompTugal__News__Newsroom",
-      "description": "The PrompTugal.news newsroom back office, home of the newsroom cell. No site, deploy, secrets or environments yet.",
-      "pages": false,
+      "description": "The PrompTugal.news newsroom back office, home of the newsroom cell. GitHub Pages from its gated workflow on the default github.io address; no custom domain, secrets or other environments. Public: it holds nothing private.",
+      "pages": true,
       "model": "opus",
       "exists_by": "created by Org apply when merged. Dinis in cl-6.infra's session, 3 Dec 2026 ~01:09 UTC: \"Also need that newsroom back office site, and that you're going to get come your way\"; Dinis in cl-6.maestro's session, 3 Dec 2026 ~01:10 UTC, relayed by cl-6.maestro: \"Yes, create the newsroom separate and start a cell for this ... start a cell for the back office, and start a cell for the data collection ... start them on Opus\".",
-      "pages_site": false,
+      "pages_site": true,
+      "pages_build": "workflow",
       "teams": {
         "promptugal-news-agents": "push"
       },
-      "site_hold": "pages_site false until its seed is in dev and cl-6.security@PrompTugal.dinis has post-reviewed it; then a one-line PR turns a site on. No agent commit before the signed-commit gate and a security-checked keys.json."
+      "site_hold": "released by IaC #58 (asked by cl-6.newsroom): its seed (7a72d64) passed cl-6.security@PrompTugal.dinis; Pages from its gated pages.yml (abp P66, for cl-6.security), default github.io address only, deployed from dev only. A custom domain needs its own PR. Public: nothing private goes in."
     },
     {
       "name": "PrompTugal__News__Website",
-      "description": "The v2 PrompTugal.news website, home of the website refactor cell. No deploy, secrets or environments yet; the WebSumit-Edition repository keeps serving until Dinis's switch, when domains and final names are settled.",
+      "description": "The v2 PrompTugal.news website, home of the website refactor cell. GitHub Pages from its gated workflow on the default github.io address (IaC #57); no custom domain, secrets or other environments. The WebSumit-Edition repository keeps promptugal.news until Dinis's switch, when domains and final names are settled.",
       "pages": true,
       "exists_by": "created by Org apply when merged, after Dinis has renamed the old repository. Dinis in cl-6.infra's session, 3 Dec 2026 ~01:08 UTC: \"It's both. You need a new repository for the v2, and you rename and reuse the name. So rename the current repo to PrompTugal__News__Website__WebSumit-Edition\"; and in cl-6.maestro's session, 3 Dec 2026 01:02:06Z: \"do these in parallel. So we allow the current team to keep working until we actually do the shift, because we can do everything except the domain name.\"",
       "pages_site": true,
