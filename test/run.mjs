@@ -77,7 +77,7 @@ t('leak-scan: the word seed inside a public key block is no leak, outside one it
   assert.deepEqual(scanText('team/keys.json', JSON.stringify({ keys: [{ bundle: { sign: blk } }] })), []);
   assert.equal(scanText('team/keys.json', JSON.stringify({ keys: [{ note: 'the seed', bundle: { sign: blk } }] })).length, 1);
 });
-t('siteAllowed: agent sites and exactly the named extra sites, nothing else', () => { assert.ok(siteAllowed('x.agent.promptugal.news', policy)); assert.ok(siteAllowed('london.live.promptugal.news', policy)); assert.ok(siteAllowed('london.promptugal.news', policy)); for (const s of ['promptugal.news', 'paris.live.promptugal.news', 'london.live.promptugal.news.evil.com', 'x.agent.promptugal.news.evil.com', null]) assert.ok(!siteAllowed(s, policy), String(s)); });
+t('siteAllowed: agent sites and exactly the named extra sites, nothing else', () => { assert.ok(siteAllowed('x.agent.promptugal.news', policy)); assert.ok(siteAllowed('london.live.promptugal.news', policy)); assert.ok(siteAllowed('london.promptugal.news', policy)); assert.ok(siteAllowed('promptugal.news', policy)); for (const s of ['www.promptugal.news', 'paris.live.promptugal.news', 'london.live.promptugal.news.evil.com', 'x.agent.promptugal.news.evil.com', null]) assert.ok(!siteAllowed(s, policy), String(s)); });
 t('a home without the agents team gets push, never more', () => {
   const r = org.repos.find((x) => x.teams); const l = live(); l[r.name] = { ...l[r.name], teams: {} };
   const acts = plan(org, l).actions.filter((a) => a.target === r.name);
