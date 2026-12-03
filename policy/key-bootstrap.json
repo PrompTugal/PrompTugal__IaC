@@ -163,6 +163,10 @@
       {
         "file": ".github/workflows/pages.yml",
         "note": "the reviewed pages.yml with the anchor override; pinned in cl-6.security's approvals/pins"
+      },
+      {
+        "file": "scripts/check-signatures.mjs",
+        "note": "the gate fix that reads the session from claude_session (cl-6.security a0af8f4), so it lands inside cl-6.library's key bootstrap commit; pinned in cl-6.security's approvals/pins (cl-6.security aa9aabe, 3 Dec 2026)"
       }
     ],
     "PrompTugal__News__Live": [
