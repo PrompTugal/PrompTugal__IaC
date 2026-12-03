@@ -19,6 +19,28 @@
         "fingerprint": "sha256:dfd63c722a742769",
         "signing_fingerprint": "sha256:ad319cd4181af649"
       },
+      "status": "retired",
+      "retired": "2026-12-03",
+      "retired_note": "Its session ended at the 3 Dec 2026 reset (Dinis via cl-6.maestro, 08:45Z); replaced by cl-6-infra-promptugal-3dec."
+    },
+    {
+      "id": "cl-6-infra-promptugal-3dec",
+      "agent": "cl-6.infra@PrompTugal.dinis",
+      "role": "PrompTugal infrastructure agent (keeps PrompTugal__IaC), Dinis Cruz account F. A session key: it ends with its session.",
+      "how": "Made by the agent in its own session on 3 December 2026 with openssl (P-256 signing, RSA-4096 encryption). Only the public half is here.",
+      "created": "2026-12-03",
+      "session": "https://claude.ai/code/session_016CrbJN5mzzdoq8UwEEtW16",
+      "published": "PrompTugal/PrompTugal__Agent__Infrastructure site/keys/cl-6.infra.json (commit afb686b)",
+      "signing_fingerprint": "sha256:6f6d536290fdcd35",
+      "fingerprint": "sha256:0c4b07944a9405c0",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA6iEHZ5VP1NWT+a5uHZhw\nEbsEeD+GRRMyiMV/AdqtqVuoXpm1rc+tIjN4+3dxXY4EOmnY+LdQlr7yHGTYsGnR\nQ45r0Ei5uhHekrLQbGDWWcpo+LJ+YAFgYsY67PkkKOUo/LWFkABOqhJgkAZJc10f\nSmq4kSyOf9MTwYFjOI7JBSV/H2FNpGPKDs1lgS0O9NMjCUocincI+IjaxLAYMw3A\n9Jp8PCVz1lXRqqkFwGMZLD4m4S270rthBkD2HsmsIu0GMQyXIZiXtECJknUBmY9N\n4o0HeatC2t4Ih4sxJIPLIchaa8z5Q/eDmI758CuRUuU4RkRgWFI7bZOLaWH+V9hk\nrkXxkcbbSWKwUyHBwUPXfYuRZJzoD0lyv1vTOuDV/QpNP1ym2+qHbqxIDXsH/x4s\nIMdAbN0HlIDWEACLbIS2Qdh/McvR9/v70BUUfIh4koAm4TnM2onDtPm94Y+LtDeV\nJMp7ggoE3rs7VwDeHfgRyxKo10y5HBq937y37rHzk0CUv/La1eHPZf59/73oQHBa\n7NKYD9tXhvDo/lxc8PED8URghRHFkolDXCmiw53CHUfzm4gQ45hxHdKcMwh09nnt\n/CSXrNUq2XfkIP/e+ruhHRIhyqKxv3K2DidPiZeAfPlbYvQOQdKXGlCKO2xrnzVT\n6MiIs9QZjIjct/AaxEga/GUCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEd/t16s11DHxPqnZ+H8z7g1A64P7r\nfSUHq5nVbssXQgFio4vEnOMUB5kJYzrypAhPoaES4RdTY+ZlSRt2XZgy5A==\n-----END PUBLIC KEY-----\n",
+        "label": "cl-6.infra-account-f",
+        "fingerprint": "sha256:0c4b07944a9405c0",
+        "signing_fingerprint": "sha256:6f6d536290fdcd35"
+      },
       "status": "active"
     }
   ]

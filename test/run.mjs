@@ -2,7 +2,8 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
-import { load, validate, validateRepos, checkActions, glob, siteAllowed } from '../build/abp.mjs';
+import { load, validate, validateRepos, checkActions, glob, siteAllowed, keysChange } from '../build/abp.mjs';
+import { scanText } from '../build/leak-scan.mjs';
 import { plan, devOnly } from '../build/org-plan.mjs';
 import { plan as dnsPlan, validateDns } from '../build/dns-plan.mjs';
 import { unclaimed } from '../build/dns-unclaimed.mjs';
@@ -70,6 +71,17 @@ t('a workflow-built site gets a dev-only github-pages environment, and devOnly i
   const held = JSON.parse(JSON.stringify(org)); const x = held.repos.find((r) => r.name === 'AgileCell__Data__London'); x.pages_site = true; x.pages = true;
   const l2 = live(); delete l2['AgileCell__Data__London']; const a2 = plan(held, l2).actions.filter((a) => a.target === 'AgileCell__Data__London').map((a) => a.action);
   assert.ok(a2.indexOf('pages.env_dev_only') > a2.indexOf('pages.enable'), a2.join());
+});
+t('keysChange: a rotation retires the agent own live key in the same commit; two live keys after it are refused', () => {
+  const k = (id, status) => ({ id, agent: 'x.y@z', session: `https://claude.ai/code/session_${id}`, status, bundle: { sign: 'p' } });
+  const run = (after) => keysChange({ agent: 'x.y@z', session: 'https://claude.ai/code/session_new', before: JSON.stringify({ keys: [k('old', 'active')] }), after: JSON.stringify({ keys: after }) }).errors;
+  assert.deepEqual(run([{ ...k('old', 'active'), status: 'retired' }, k('new', 'active')].map((x) => (x.id === 'new' ? { ...x, session: 'https://claude.ai/code/session_new' } : x))), []);
+  assert.equal(run([k('old', 'active'), { ...k('new', 'active'), session: 'https://claude.ai/code/session_new' }]).length, 1);
+});
+t('leak-scan: the word seed inside a public key block is no leak, outside one it is', () => {
+  const blk = `-----BEGIN ${'PUBLIC'} KEY-----\\nAAAAsEeDBBBB\\n-----END ${'PUBLIC'} KEY-----\\n`;
+  assert.deepEqual(scanText('team/keys.json', JSON.stringify({ keys: [{ bundle: { sign: blk } }] })), []);
+  assert.equal(scanText('team/keys.json', JSON.stringify({ keys: [{ note: 'the seed', bundle: { sign: blk } }] })).length, 1);
 });
 t('siteAllowed: agent sites and exactly the named extra sites, nothing else', () => { assert.ok(siteAllowed('x.agent.promptugal.news', policy)); assert.ok(siteAllowed('london.live.promptugal.news', policy)); assert.ok(siteAllowed('london.promptugal.news', policy)); for (const s of ['promptugal.news', 'paris.live.promptugal.news', 'london.live.promptugal.news.evil.com', 'x.agent.promptugal.news.evil.com', null]) assert.ok(!siteAllowed(s, policy), String(s)); });
 t('a home without the agents team gets push, never more', () => {

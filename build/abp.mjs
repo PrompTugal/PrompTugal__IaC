@@ -105,7 +105,7 @@ export function keysChange({ agent, session, before, after, canRetireOthers = fa
     if (!session || k.session !== session) e.push(`team/keys.json: ${agent}'s new key names session ${k.session || 'none'}, the commit says ${session || 'none'}`);
     if (k.status !== 'active') e.push(`team/keys.json: ${agent}'s new key must be active`);
     if (!(k.bundle?.sign || k.public_key?.sign)) e.push(`team/keys.json: ${agent}'s new key has no signing key (bundle.sign)`);
-    if (bk.some((x) => x.agent === agent && LIVE(x))) e.push(`team/keys.json: ${agent} already has a live key; a second session of a role takes its own name (<role>.<label>.<account>@...)`);
+    if (ak.some((x) => x !== k && x.agent === agent && LIVE(x))) e.push(`team/keys.json: ${agent} already has a live key after this commit (retire the old one in the same commit); a second session of a role takes its own name (<role>.<label>.<account>@...)`);
   }
   return { errors: e, added: added.length === 1 && added[0].agent === agent ? added[0] : null };
 }
