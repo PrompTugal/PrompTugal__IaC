@@ -1738,9 +1738,20 @@
     },
     {
       "name": "PrompTugal__News__Library",
-      "description": "The library of PrompTugal.news: the repository that holds the information for everything. First version coming.",
+      "description": "The new PrompTugal.news Library: the collection of licensed source material, public side only (catalogue, links and sha256); raw licensed material stays in the vault. No Pages, deploy, secrets or environments yet.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged, after Dinis has renamed the old repository. Dinis in cl-6.maestro's session, 3 Dec 2026 ~01:40 UTC, relayed by cl-6.maestro: \"We also call it Dash Web Summit Edition. And then start new.\".",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false; library.promptugal.news stays with PrompTugal__News__Library__WebSumit-Edition until Dinis moves it. First commit: the lead's key alone, in the gate's shape {\"agent\",\"session\",\"ssh\"}; then its seed. No agent commit before the signed-commit gate."
+    },
+    {
+      "name": "PrompTugal__News__Library__WebSumit-Edition",
+      "description": "The first PrompTugal.news library (library.promptugal.news), formerly PrompTugal__News__Library: the Web Summit Lisbon 2026 collection. Its Pages and the library.promptugal.news domain stay here until Dinis moves them.",
       "pages": true,
-      "exists_by": "live on 25 Nov 2026",
+      "exists_by": "live on 25 Nov 2026 as PrompTugal__News__Library; renamed by Dinis in GitHub (Org apply never renames). Dinis in cl-6.maestro's session, 3 Dec 2026 ~01:40 UTC, relayed by cl-6.maestro: \"We also call it Dash Web Summit Edition. And then start new.\"",
       "teams": {
         "promptugal-news-agents": "push"
       },
