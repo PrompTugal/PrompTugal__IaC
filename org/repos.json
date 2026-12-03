@@ -2038,6 +2038,18 @@
       }
     },
     {
+      "name": "PrompTugal__News__Newsroom",
+      "description": "The PrompTugal.news newsroom back office, home of the newsroom cell. No site, deploy, secrets or environments yet.",
+      "pages": false,
+      "model": "opus",
+      "exists_by": "created by Org apply when merged. Dinis in cl-6.infra's session, 3 Dec 2026 ~01:09 UTC: \"Also need that newsroom back office site, and that you're going to get come your way\"; Dinis in cl-6.maestro's session, 3 Dec 2026 ~01:10 UTC, relayed by cl-6.maestro: \"Yes, create the newsroom separate and start a cell for this ... start a cell for the back office, and start a cell for the data collection ... start them on Opus\".",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false until its seed is in dev and cl-6.security@PrompTugal.dinis has post-reviewed it; then a one-line PR turns a site on. No agent commit before the signed-commit gate and a security-checked keys.json."
+    },
+    {
       "name": "PrompTugal__News__Website",
       "description": "The v2 PrompTugal.news website, home of the website refactor cell. No deploy, secrets or environments yet; the WebSumit-Edition repository keeps serving until Dinis's switch, when domains and final names are settled.",
       "pages": false,
@@ -2138,6 +2150,18 @@
         }
       ],
       "rulesets_note": "video-tags: a video-v* tag, once pushed, can never be moved or deleted (organisation admins only), so a draft release always points at the commit that was signed and reviewed"
+    },
+    {
+      "name": "AgileCell__Data__PrompTugal-Collection",
+      "description": "Agile cell for PrompTugal.news data collection: the scouts, the reader and the rights-helpers workflow. No site, deploy, secrets or environments yet.",
+      "pages": false,
+      "model": "opus",
+      "exists_by": "created by Org apply when merged. Dinis in cl-6.infra's session, 3 Dec 2026 ~01:09 UTC: \"Also need that newsroom back office site, and that you're going to get come your way\"; Dinis in cl-6.maestro's session, 3 Dec 2026 ~01:10 UTC, relayed by cl-6.maestro: \"Yes, create the newsroom separate and start a cell for this ... start a cell for the back office, and start a cell for the data collection ... start them on Opus\".",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false until its seed is in dev and cl-6.security@PrompTugal.dinis has post-reviewed it; then a one-line PR turns a site on. No agent commit before the signed-commit gate and a security-checked keys.json."
     },
     {
       "name": "AgileCell__Data__London",
