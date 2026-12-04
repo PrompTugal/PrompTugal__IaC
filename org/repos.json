@@ -2075,9 +2075,12 @@
     },
     {
       "name": "PrompTugal__News__Website__WebSumit-Edition",
-      "description": "The current PrompTugal.news website (web-summit.newsroom.sgit.ai), formerly PrompTugal__News__Website; the current team keeps working here until Dinis's switch.",
+      "description": "The frozen first PrompTugal.news website (web-summit.newsroom.sgit.ai), archived at archive.promptugal.news. Account B may still write here. No redirects from the old promptugal.news article links (Dinis, 4 Dec 2026).",
       "pages": true,
+      "pages_site": true,
+      "site": "archive.promptugal.news",
       "exists_by": "live on 25 Nov 2026 as PrompTugal__News__Website; renamed by Dinis in GitHub (Org apply never renames). Dinis in cl-6.infra's session, 3 Dec 2026 ~01:08 UTC: \"It's both. You need a new repository for the v2, and you rename and reuse the name. So rename the current repo to PrompTugal__News__Website__WebSumit-Edition\"",
+      "site_hold": "released only when the repository's dev has the meter, top-up, Stripe and payment pages and the notes folders (session and trigger ids; security S-2026-12-04-b) removed, and cl-6.security has checked what dev publishes. Dinis, maestro's session, 4 Dec 2026 ~15:05Z: \"archive the old edition at archive.promptugal.news , no need to maintain the links\" (relayed by cl-6.maestro).",
       "teams": {
         "promptugal-news-agents": "push"
       }
