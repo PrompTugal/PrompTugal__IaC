@@ -295,7 +295,8 @@
       "pages_site": true,
       "teams": {
         "promptugal-news-agents": "push"
-      }
+      },
+      "closed": "Closed (Dinis, ~20:55Z 4 Dec 2026, relayed by cl-6.maestro). Dinis archives it and unpublishes its Pages site in GitHub, after deleting the fringe.agent.promptugal.news record in Route 53 (a CNAME to promptugal.github.io with no site behind it can be taken over). Until then pages_site and site stay, so the claim and the record stay matched; a follow-up PR removes them once the record is gone."
     },
     {
       "name": "PrompTugal__Agent__Historian",
@@ -1735,49 +1736,7 @@
       "description": "repo for fringe.promptugal.news",
       "pages": true,
       "exists_by": "live on 25 Nov 2026",
-      "rulesets_held": [
-        {
-          "name": "dev-signers",
-          "target": "branch",
-          "enforcement": "active",
-          "conditions": {
-            "ref_name": {
-              "include": [
-                "refs/heads/dev"
-              ],
-              "exclude": []
-            }
-          },
-          "bypass_actors": [
-            {
-              "actor_id": 1,
-              "actor_type": "OrganizationAdmin",
-              "bypass_mode": "always"
-            }
-          ],
-          "rules": [
-            {
-              "type": "deletion"
-            },
-            {
-              "type": "non_fast_forward"
-            },
-            {
-              "type": "required_status_checks",
-              "parameters": {
-                "strict_required_status_checks_policy": false,
-                "required_status_checks": [
-                  {
-                    "context": "signers",
-                    "integration_id": 15368
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ],
-      "rulesets_held_note": "dev-signers held (4 Dec 2026, cl-6.infra; security S-2026-12-04-d): PrompTugal__News__Fringe has no signers gate, and c678122 (17:24Z, an outside agent, signed by the shared container key) reached dev, which deploys Pages. Move this entry to rulesets only after the repository holds the PrompTugal seed (signers.yml, whose job is named signers, and signers-pin.json naming its lead) and that check has passed on dev's head: a required check that never reports blocks every push to dev."
+      "closed": "Closed (Dinis, maestro's session, ~20:55Z 4 Dec 2026, relayed by cl-6.maestro): \"No, we don't want the fringe feature. Can you close all that stuff?\" The held dev-signers ruleset of #64 is removed. IaC cannot archive or unpublish (repo.archive and pages.delete are refused always): Dinis archives the repository and unpublishes its Pages site in GitHub. The entry stays (entries are never deleted, so a repository that exists is not reported as unknown)."
     },
     {
       "name": "PrompTugal__News__Library",
