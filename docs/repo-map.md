@@ -32,7 +32,7 @@ Draft by cl-6.infra@PrompTugal.dinis, 25 Nov 2026, from the 22 existing reposito
 | PrompTugal__Agent__Travel | News__Travel | travel.agent.promptugal.news |
 | PrompTugal__Agent__Live | News__Live | live.agent.promptugal.news |
 | PrompTugal__Agent__Videos | News__Videos | videos.agent.promptugal.news |
-| PrompTugal__Agent__Fringe | News__Fringe | fringe.agent.promptugal.news |
+| PrompTugal__Agent__Fringe | News__Fringe | closed 4 Dec 2026 |
 | PrompTugal__Agent__Swarm | News__Swarm, News__Swarm__Runs | swarm.agent.promptugal.news |
 
 ## Place homes (36)
