@@ -121,6 +121,7 @@ export function validateRepos(org) {
     if (seen.has(r.name)) e.push(`${r.name}: listed twice`); seen.add(r.name);
     if (w.default_branch !== "dev") e.push(`${r.name}: default branch must be dev`);
     if (w.visibility !== "public") e.push(`${r.name}: visibility must be public (making private is refused)`);
+    if ((r.description || "").length > 350) e.push(`${r.name}: description is ${r.description.length} characters; GitHub refuses more than 350 (Org apply 47288387118, HTTP 422)`);
   }
   return e;
 }
