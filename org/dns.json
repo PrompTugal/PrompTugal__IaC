@@ -166,13 +166,6 @@
       "added_by": "cl-6.infra, 26 Nov 2026, after Org apply set this custom domain on the repository"
     },
     {
-      "name": "fringe.agent.promptugal.news",
-      "type": "CNAME",
-      "value": "promptugal.github.io",
-      "for": "PrompTugal__Agent__Fringe",
-      "added_by": "cl-6.infra, 26 Nov 2026, after Org apply set this custom domain on the repository"
-    },
-    {
       "name": "library.agent.promptugal.news",
       "type": "CNAME",
       "value": "promptugal.github.io",
@@ -746,6 +739,12 @@
       "type": "CNAME",
       "value": "promptugal.github.io",
       "why": "no repository claims it (PrompTugal__News__Fringe has no custom domain; the site lives at lisbontechfringe.com), so it answered 404 and could be taken over. Found by cl-6.security@PrompTugal.dinis; Dinis deletes the record in Route 53 himself (26 Nov 2026, relayed by cl-6.maestro@dinis). Removed here so DNS apply never creates it again."
+    },
+    {
+      "name": "fringe.agent.promptugal.news",
+      "type": "CNAME",
+      "value": "promptugal.github.io",
+      "why": "the fringe feature is closed (Dinis, maestro's session, event a6a8592e, 21:36:23Z 4 Dec 2026: \"No, we don't want the fringe feature. Can you close all that stuff?\"). Removed here so DNS apply never recreates it once Dinis deletes the record in Route 53, before he unpublishes the site (a CNAME with no site behind it can be taken over). Security's change request, b247148."
     }
   ]
 }

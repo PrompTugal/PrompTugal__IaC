@@ -290,13 +290,12 @@
       "works_on": [
         "PrompTugal__News__Fringe"
       ],
-      "site": "fringe.agent.promptugal.news",
       "exists_by": "created by Org apply at Dinis's word, 26 Nov 2026: \"one agent per section, because we need to keep it nice and separate\"",
-      "pages_site": true,
+      "pages_site": false,
       "teams": {
         "promptugal-news-agents": "push"
       },
-      "closed": "Closed (Dinis, ~20:55Z 4 Dec 2026, relayed by cl-6.maestro). Dinis archives it and unpublishes its Pages site in GitHub, after deleting the fringe.agent.promptugal.news record in Route 53 (a CNAME to promptugal.github.io with no site behind it can be taken over). Until then pages_site and site stay, so the claim and the record stay matched; a follow-up PR removes them once the record is gone."
+      "closed": "Closed (Dinis, event a6a8592e, 21:36:23Z 4 Dec 2026, via cl-6.maestro): \"No, we don't want the fringe feature. Can you close all that stuff?\" Site and its DNS record are removed here so Org apply stops setting the domain and DNS apply never recreates the record. IaC cannot archive or unpublish: Dinis deletes the fringe.agent.promptugal.news record in Route 53 first, then clears the domain and unpublishes Pages, then archives the repository. The entry stays (entries are never deleted)."
     },
     {
       "name": "PrompTugal__Agent__Historian",
@@ -1736,7 +1735,7 @@
       "description": "repo for fringe.promptugal.news",
       "pages": true,
       "exists_by": "live on 25 Nov 2026",
-      "closed": "Closed (Dinis, maestro's session, ~20:55Z 4 Dec 2026, relayed by cl-6.maestro): \"No, we don't want the fringe feature. Can you close all that stuff?\" The held dev-signers ruleset of #64 is removed. IaC cannot archive or unpublish (repo.archive and pages.delete are refused always): Dinis archives the repository and unpublishes its Pages site in GitHub. The entry stays (entries are never deleted, so a repository that exists is not reported as unknown)."
+      "closed": "Closed (Dinis, maestro's session, event a6a8592e, 21:36:23Z 4 Dec 2026, via cl-6.maestro): \"No, we don't want the fringe feature. Can you close all that stuff?\" The held dev-signers ruleset of #64 is removed. IaC cannot archive or unpublish (repo.archive and pages.delete are refused always): Dinis archives the repository and unpublishes its Pages site in GitHub. The entry stays (entries are never deleted, so a repository that exists is not reported as unknown)."
     },
     {
       "name": "PrompTugal__News__Library",
