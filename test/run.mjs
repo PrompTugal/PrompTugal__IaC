@@ -15,7 +15,7 @@ let n = 0, failed = 0;
 const t = (name, fn) => { n++; try { fn(); } catch (e) { failed++; console.error(`FAIL ${name}: ${e.message}`); } };
 const policy = load();
 const org = JSON.parse(readFileSync('org/repos.json', 'utf8'));
-const live = (over = {}) => Object.fromEntries(org.repos.map((r) => [r.name, { name: r.name, description: r.description, default_branch: 'dev', has_dev: true, visibility: 'public', has_pages: !!r.pages_site, cname: r.pages_site ? r.site : null, https_enforced: !!r.pages_site, rulesets: (r.rulesets || []).map((q) => q.name), teams: Object.fromEntries(Object.keys(r.teams || {}).map((t) => [t, 'push'])), env_dev_only: r.pages_build === 'workflow' ? true : null, ...(over[r.name] || {}) }]));
+const live = (over = {}) => Object.fromEntries(org.repos.map((r) => [r.name, { name: r.name, description: r.description, allow_merge_commit: r.allow_merge_commit, allow_squash_merge: r.allow_squash_merge, allow_rebase_merge: r.allow_rebase_merge, default_branch: 'dev', has_dev: true, visibility: 'public', has_pages: !!r.pages_site, cname: r.pages_site ? r.site : null, https_enforced: !!r.pages_site, rulesets: (r.rulesets || []).map((q) => q.name), teams: Object.fromEntries(Object.keys(r.teams || {}).map((t) => [t, 'push'])), env_dev_only: r.pages_build === 'workflow' ? true : null, ...(over[r.name] || {}) }]));
 
 t('the policy is well formed', () => assert.deepEqual(validate(policy), []));
 t('org/repos.json follows the rules', () => assert.deepEqual(validateRepos(org), []));
@@ -31,6 +31,12 @@ t('refused actions are refused', () => {
 });
 t('an unknown pipeline is refused', () => assert.equal(checkActions(policy, { pipeline: 'aws-apply', actions: [] }).length, 1));
 t('the organisation as it is needs nothing', () => { const p = plan(org, live()); assert.deepEqual(p.actions, []); assert.deepEqual(p.unlisted, []); });
+t('PrompTugal__IaC allows merge commits only: a live squash or rebase setting is planned to be turned off', () => {
+  const r = org.repos.find((x) => x.name === 'PrompTugal__IaC');
+  assert.deepEqual([r.allow_merge_commit, r.allow_squash_merge, r.allow_rebase_merge], [true, false, false]);
+  const p = plan(org, live({ PrompTugal__IaC: { allow_squash_merge: true, allow_rebase_merge: true } }));
+  assert.deepEqual(p.actions.map((a) => [a.action, a.target]), [['repo.update_settings', 'PrompTugal__IaC']]);
+});
 t('repository names: PrompTugal__ or AgileCell__<Topic>__<Name>, nothing else', () => {
   const v = (n) => validateRepos({ defaults: { default_branch: 'dev', visibility: 'public' }, repos: [{ name: n }] });
   assert.deepEqual(v('PrompTugal__News__X'), []); assert.deepEqual(v('AgileCell__Video__PrompTugal-News'), []);

@@ -1409,6 +1409,9 @@
     {
       "name": "PrompTugal__IaC",
       "description": "repo for iac.promptugal.news",
+      "allow_squash_merge": false,
+      "allow_rebase_merge": false,
+      "allow_merge_commit": true,
       "pages": false,
       "exists_by": "live on 25 Nov 2026",
       "rulesets": [
