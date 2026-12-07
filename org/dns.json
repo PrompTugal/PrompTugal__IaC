@@ -12,6 +12,13 @@
       "added_by": "cl-6.infra, 1 Dec 2026 (Dinis via cl-6.maestro); created only once the repository claims the domain in Pages, which waits for its site to be turned on"
     },
     {
+      "name": "archive.promptugal.news",
+      "type": "CNAME",
+      "value": "promptugal.github.io",
+      "for": "PrompTugal__News__Website__WebSumit-Edition",
+      "added_by": "cl-6.infra, 4 Dec 2026 (Dinis via cl-6.maestro); created only once the repository claims the domain in Pages"
+    },
+    {
       "name": "www.promptugal.news",
       "type": "CNAME",
       "value": "promptugal.github.io",
