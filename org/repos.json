@@ -2427,6 +2427,39 @@
         "promptugal-news-agents": "push"
       },
       "site_hold": "pages_site false: this is a cell home, no site yet. First commit: the lead's key alone, in the gate's shape {\"agent\",\"session\",\"ssh\"}; then the lead's seed (signers-pin.json naming the lead) under cl-6.abp's one-off grant; then cl-6.security's review."
+    },
+    {
+      "name": "Site__Agent__Decisions",
+      "description": "Home of cl-6.decisions: its key, records and log for PrompTugal. No site, deploy, secrets or environments yet.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. Dinis in cl-6.decisions's session (record 2083bb4): cl-6.decisions moves to PrompTugal/Site__Agent__Decisions; do not touch SovereignWebsite/Site__Agent__Decisions.",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false: no site. First commit: cl-6.decisions's key alone in the gate's shape {\"agent\",\"session\",\"ssh\"}; then its seed (signers-pin.json naming it, its key as the pin) under cl-6.abp's one-off grant; then cl-6.security's review."
+    },
+    {
+      "name": "Site__Agent__Licence-to-Operate",
+      "description": "Home of the licence-to-operate agent: its key, records and log for PrompTugal. No site, deploy, secrets or environments yet.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. Dinis's direction in cl-6.decisions's session, ~00:27Z 7 Dec 2026 (recorded dev 2083bb4, relayed by cl-6.maestro): every account F agent's home moves from SovereignWebsite into the PrompTugal organisation as Site__Agent__<Role> in the PrompTugal organisation (names without PrompTugal, Dinis ~00:29Z, event 1e111ebf, read at source by cl-6.decisions, record 11862fd); first wave Decisions, Licence-to-Operate, Maestro.",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false: no site. First commit: the agent's key alone in the gate's shape {\"agent\",\"session\",\"ssh\"}; then its seed (signers-pin.json with its own key as the pin) under cl-6.abp's one-off grant; then cl-6.security's review."
+    },
+    {
+      "name": "Site__Agent__Maestro",
+      "description": "Home of cl-6.maestro, the maestro of account F: its key, records and log for PrompTugal. No site, deploy, secrets or environments yet.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. Dinis's direction in cl-6.decisions's session, ~00:27Z 7 Dec 2026 (recorded dev 2083bb4, relayed by cl-6.maestro): every account F agent's home moves from SovereignWebsite into the PrompTugal organisation as Site__Agent__<Role> in the PrompTugal organisation (names without PrompTugal, Dinis ~00:29Z, event 1e111ebf, read at source by cl-6.decisions, record 11862fd); first wave Decisions, Licence-to-Operate, Maestro.",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false: no site. First commit: the agent's key alone in the gate's shape {\"agent\",\"session\",\"ssh\"}; then its seed (signers-pin.json with its own key as the pin) under cl-6.abp's one-off grant; then cl-6.security's review."
     }
   ],
   "proposed": [],
