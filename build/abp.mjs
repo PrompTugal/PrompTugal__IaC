@@ -114,13 +114,16 @@ export function keysChange({ agent, session, before, after, canRetireOthers = fa
 export function validateRepos(org) {
   const e = [], seen = new Set();
   if (org.defaults?.default_branch !== "dev") e.push("defaults.default_branch must be dev");
+  // Dinis, 7 Dec 2026 (record 2083bb4 via cl-6.decisions): the infrastructure creates no repository outside the PrompTugal organisation.
+  if (org.org !== undefined && org.org !== "PrompTugal") e.push("org must be PrompTugal: no repository outside the PrompTugal organisation");
   for (const r of org.repos || []) {
     const w = { ...org.defaults, ...r };
     // AgileCell__<Topic>__<Name>: one repository per agile cell (Dinis, 29 Nov 2026, the SovereignWebsite convention; 1 Dec 2026 for PrompTugal).
-    if (!/^(PrompTugal__[A-Za-z0-9_.-]+|AgileCell__[A-Z][A-Za-z0-9]*__[A-Za-z0-9-]+)$/.test(r.name || "")) e.push(`${r.name}: name must start PrompTugal__, or be AgileCell__<Topic>__<Name>`);
+    if (!/^(PrompTugal__[A-Za-z0-9_.-]+|AgileCell__[A-Z][A-Za-z0-9]*__[A-Za-z0-9-]+|Site__Agent__[A-Z][A-Za-z0-9]*(-[A-Za-z0-9]+)*)$/.test(r.name || "")) e.push(`${r.name}: name must start PrompTugal__, or be AgileCell__<Topic>__<Name> or Site__Agent__<Role>`);
     if (seen.has(r.name)) e.push(`${r.name}: listed twice`); seen.add(r.name);
     if (w.default_branch !== "dev") e.push(`${r.name}: default branch must be dev`);
     if (w.visibility !== "public") e.push(`${r.name}: visibility must be public (making private is refused)`);
+    if (r.org !== undefined || r.owner !== undefined) e.push(`${r.name}: an entry names no other organisation or owner (no repository outside PrompTugal)`);
     if ((r.description || "").length > 350) e.push(`${r.name}: description is ${r.description.length} characters; GitHub refuses more than 350 (Org apply 47288387118, HTTP 422)`);
   }
   return e;
