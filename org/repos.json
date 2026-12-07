@@ -2460,6 +2460,17 @@
         "promptugal-news-agents": "push"
       },
       "site_hold": "pages_site false: no site. First commit: the agent's key alone in the gate's shape {\"agent\",\"session\",\"ssh\"}; then its seed (signers-pin.json with its own key as the pin) under cl-6.abp's one-off grant; then cl-6.security's review."
+    },
+    {
+      "name": "Site__Agent__ChatGPT",
+      "description": "Home of the agent that interacts with ChatGPT for PrompTugal: its key, records and log. No site, deploy, secrets or environments yet. Never holds a ChatGPT or OpenAI credential.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. Dinis in cl-6.maestro's session, ~00:57Z 7 Dec 2026 (relayed by cl-6.maestro; not read at source by cl-6.infra): \"create a repo here. So create an agent here ... should be called site__agent__ChatGPT. And this should be the agent that will interact with ChatGPT.\" Names without PrompTugal and only inside the PrompTugal organisation (event 8a2793bf, 00:50:07Z).",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false: no site. First commit: the agent's key alone in the gate's shape {\"agent\",\"session\",\"ssh\"}; then its seed (signers-pin.json with its own key as the pin) under cl-6.abp's one-off grant; then cl-6.security's review."
     }
   ],
   "proposed": [],
