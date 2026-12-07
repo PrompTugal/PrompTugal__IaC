@@ -2383,6 +2383,72 @@
         "promptugal-news-agents": "push"
       },
       "site_hold": "pages_site false until its seed is in dev and cl-6.security has post-reviewed it; then a one-line PR names its site and turns it on. First commit: the lead's key alone, in the gate's shape {\"agent\",\"session\",\"ssh\"}; then the lead's own seed (the da975be CI files with a signers-pin.json naming the lead) under cl-6.abp's one-off grant."
+    },
+    {
+      "name": "AgileCell__News__PrompTugal-Newsroom",
+      "description": "Agile cell home: the newsroom cell (lead cl-6.editor). Its cell.json and README, no site, deploy, secrets or environments yet.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. Dinis in cl-6.maestro's session, 7 Dec 2026 00:24:41Z (event c94f91d2), relayed by cl-6.maestro: \"can you create all those repos and all those cells ... you create all of these inside the PrompTugal organisation\". Registry: Site__Agent__Maestro__Claude__6 site/factory/dinis-cruz/account-f/cells/index.json (e5219c6).",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false: this is a cell home, no site yet. First commit: the lead's key alone, in the gate's shape {\"agent\",\"session\",\"ssh\"}; then the lead's seed (signers-pin.json naming the lead) under cl-6.abp's one-off grant; then cl-6.security's review."
+    },
+    {
+      "name": "AgileCell__Sites__PrompTugal-Website",
+      "description": "Agile cell home: the website cell (lead cl-6.website). Its cell.json and README, no site, deploy, secrets or environments yet.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. Dinis in cl-6.maestro's session, 7 Dec 2026 00:24:41Z (event c94f91d2), relayed by cl-6.maestro: \"can you create all those repos and all those cells ... you create all of these inside the PrompTugal organisation\". Registry: Site__Agent__Maestro__Claude__6 site/factory/dinis-cruz/account-f/cells/index.json (e5219c6).",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false: this is a cell home, no site yet. First commit: the lead's key alone, in the gate's shape {\"agent\",\"session\",\"ssh\"}; then the lead's seed (signers-pin.json naming the lead) under cl-6.abp's one-off grant; then cl-6.security's review."
+    },
+    {
+      "name": "AgileCell__Data__PrompTugal-Sources",
+      "description": "Agile cell home: the sources cell (lead cl-6.sources). Its cell.json and README, no site, deploy, secrets or environments yet.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. Dinis in cl-6.maestro's session, 7 Dec 2026 00:24:41Z (event c94f91d2), relayed by cl-6.maestro: \"can you create all those repos and all those cells ... you create all of these inside the PrompTugal organisation\". Registry: Site__Agent__Maestro__Claude__6 site/factory/dinis-cruz/account-f/cells/index.json (e5219c6).",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false: this is a cell home, no site yet. First commit: the lead's key alone, in the gate's shape {\"agent\",\"session\",\"ssh\"}; then the lead's seed (signers-pin.json naming the lead) under cl-6.abp's one-off grant; then cl-6.security's review."
+    },
+    {
+      "name": "AgileCell__Knowledge__PrompTugal-Knowledge",
+      "description": "Agile cell home: the knowledge cell (lead cl-6.knowledge). Its cell.json and README, no site, deploy, secrets or environments yet.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. Dinis in cl-6.maestro's session, 7 Dec 2026 00:24:41Z (event c94f91d2), relayed by cl-6.maestro: \"can you create all those repos and all those cells ... you create all of these inside the PrompTugal organisation\". Registry: Site__Agent__Maestro__Claude__6 site/factory/dinis-cruz/account-f/cells/index.json (e5219c6).",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false: this is a cell home, no site yet. First commit: the lead's key alone, in the gate's shape {\"agent\",\"session\",\"ssh\"}; then the lead's seed (signers-pin.json naming the lead) under cl-6.abp's one-off grant; then cl-6.security's review."
+    },
+    {
+      "name": "AgileCell__Platform__PrompTugal-Platform",
+      "description": "Agile cell home: the platform cell (lead cl-6.infra). Its cell.json and README, no site, deploy, secrets or environments yet.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. Dinis in cl-6.maestro's session, 7 Dec 2026 00:24:41Z (event c94f91d2), relayed by cl-6.maestro: \"can you create all those repos and all those cells ... you create all of these inside the PrompTugal organisation\". Registry: Site__Agent__Maestro__Claude__6 site/factory/dinis-cruz/account-f/cells/index.json (e5219c6).",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false: this is a cell home, no site yet. First commit: the lead's key alone, in the gate's shape {\"agent\",\"session\",\"ssh\"}; then the lead's seed (signers-pin.json naming the lead) under cl-6.abp's one-off grant; then cl-6.security's review."
+    },
+    {
+      "name": "AgileCell__Governance__PrompTugal-Trust",
+      "description": "Agile cell home: the trust cell (lead cl-6.decisions). Its cell.json and README, no site, deploy, secrets or environments yet.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. Dinis in cl-6.maestro's session, 7 Dec 2026 00:24:41Z (event c94f91d2), relayed by cl-6.maestro: \"can you create all those repos and all those cells ... you create all of these inside the PrompTugal organisation\". Registry: Site__Agent__Maestro__Claude__6 site/factory/dinis-cruz/account-f/cells/index.json (e5219c6).",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false: this is a cell home, no site yet. First commit: the lead's key alone, in the gate's shape {\"agent\",\"session\",\"ssh\"}; then the lead's seed (signers-pin.json naming the lead) under cl-6.abp's one-off grant; then cl-6.security's review."
     }
   ],
   "proposed": [],
