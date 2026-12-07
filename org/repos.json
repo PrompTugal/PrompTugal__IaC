@@ -2460,6 +2460,61 @@
         "promptugal-news-agents": "push"
       },
       "site_hold": "pages_site false: no site. First commit: the agent's key alone in the gate's shape {\"agent\",\"session\",\"ssh\"}; then its seed (signers-pin.json with its own key as the pin) under cl-6.abp's one-off grant; then cl-6.security's review."
+    },
+    {
+      "name": "PrompTugal__Agent__Newsroom",
+      "description": "Home of the newsroom agent type (cl-6.newsroom and its dev and designer): its key, records and log. No site, deploy, secrets or environments yet.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. The user in cl-6.infra's session, 7 Dec 2026 (~01:03Z): \"just create the missing PrompTugal__Agent__*\" (the existing homes keep their PrompTugal__Agent__<Role> names; no renames). No PrompTugal__Agent__Newsroom home existed. The role is on cl-6.maestro's active list of 7 Dec ~00:57Z.",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false: no site. First commit: the agent's key alone in the gate's shape {\"agent\",\"session\",\"ssh\"}; then its seed (signers-pin.json with its own key as the pin) under cl-6.abp's one-off grant; then cl-6.security's review."
+    },
+    {
+      "name": "PrompTugal__Agent__Website",
+      "description": "Home of the website agent type (cl-6.website): its key, records and log. No site, deploy, secrets or environments yet.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. The user in cl-6.infra's session, 7 Dec 2026 (~01:03Z): \"just create the missing PrompTugal__Agent__*\" (the existing homes keep their PrompTugal__Agent__<Role> names; no renames). No PrompTugal__Agent__Website home existed. The role is on cl-6.maestro's active list of 7 Dec ~00:57Z.",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false: no site. First commit: the agent's key alone in the gate's shape {\"agent\",\"session\",\"ssh\"}; then its seed (signers-pin.json with its own key as the pin) under cl-6.abp's one-off grant; then cl-6.security's review."
+    },
+    {
+      "name": "PrompTugal__Agent__Homepage",
+      "description": "Home of the homepage agent (cl-6.homepage): its key, records and log. No site, deploy, secrets or environments yet.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. The user in cl-6.infra's session, 7 Dec 2026 (~01:03Z): \"just create the missing PrompTugal__Agent__*\" (the existing homes keep their PrompTugal__Agent__<Role> names; no renames). No PrompTugal__Agent__Homepage home existed. The role is on cl-6.maestro's active list of 7 Dec ~00:57Z.",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false: no site. First commit: the agent's key alone in the gate's shape {\"agent\",\"session\",\"ssh\"}; then its seed (signers-pin.json with its own key as the pin) under cl-6.abp's one-off grant; then cl-6.security's review."
+    },
+    {
+      "name": "PrompTugal__Agent__Images",
+      "description": "Home of the images agent type (cl-6.images and cl-6.images.genai): its key, records and log. No site, deploy, secrets or environments yet.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. The user in cl-6.infra's session, 7 Dec 2026 (~01:03Z): \"just create the missing PrompTugal__Agent__*\" (the existing homes keep their PrompTugal__Agent__<Role> names; no renames). No PrompTugal__Agent__Images home existed. The role is on cl-6.maestro's active list of 7 Dec ~00:57Z.",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false: no site. First commit: the agent's key alone in the gate's shape {\"agent\",\"session\",\"ssh\"}; then its seed (signers-pin.json with its own key as the pin) under cl-6.abp's one-off grant; then cl-6.security's review."
+    },
+    {
+      "name": "PrompTugal__Agent__Vault",
+      "description": "Home of the vault agent (cl-6.vault): its key, records and log. No site, deploy, secrets or environments yet.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. The user in cl-6.infra's session, 7 Dec 2026 (~01:03Z): \"just create the missing PrompTugal__Agent__*\" (the existing homes keep their PrompTugal__Agent__<Role> names; no renames). No PrompTugal__Agent__Vault home existed. The role is on cl-6.maestro's active list of 7 Dec ~00:57Z.",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false: no site. First commit: the agent's key alone in the gate's shape {\"agent\",\"session\",\"ssh\"}; then its seed (signers-pin.json with its own key as the pin) under cl-6.abp's one-off grant; then cl-6.security's review."
     }
   ],
   "proposed": [],
