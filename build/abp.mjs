@@ -119,7 +119,7 @@ export function validateRepos(org) {
   for (const r of org.repos || []) {
     const w = { ...org.defaults, ...r };
     // AgileCell__<Topic>__<Name>: one repository per agile cell (Dinis, 29 Nov 2026, the SovereignWebsite convention; 1 Dec 2026 for PrompTugal).
-    if (!/^(PrompTugal__[A-Za-z0-9_.-]+|AgileCell__[A-Z][A-Za-z0-9]*__[A-Za-z0-9-]+|Site__Agent__[A-Z][A-Za-z0-9]*(-[A-Za-z0-9]+)*)$/.test(r.name || "")) e.push(`${r.name}: name must start PrompTugal__, or be AgileCell__<Topic>__<Name> or Site__Agent__<Role>`);
+    if (!/^(PrompTugal__[A-Za-z0-9_.-]+|AgileCell__[A-Z][A-Za-z0-9]*__[A-Za-z0-9-]+)$/.test(r.name || "")) e.push(`${r.name}: name must start PrompTugal__, or be AgileCell__<Topic>__<Name>`);
     if (seen.has(r.name)) e.push(`${r.name}: listed twice`); seen.add(r.name);
     if (w.default_branch !== "dev") e.push(`${r.name}: default branch must be dev`);
     if (w.visibility !== "public") e.push(`${r.name}: visibility must be public (making private is refused)`);
