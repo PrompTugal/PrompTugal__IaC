@@ -2535,6 +2535,17 @@
         "promptugal-news-agents": "push"
       },
       "site_hold": "pages_site false: no site. First commit: the agent's key alone in the gate's shape {\"agent\",\"session\",\"ssh\"}; then its seed (signers-pin.json with its own key as the pin) under cl-6.abp's one-off grant; then cl-6.security's review."
+    },
+    {
+      "name": "PrompTugal__Agent__CRM",
+      "description": "Home of the CRM agent (cl-6.crm): its role, public activity log and article map. Public. No personal data, no site, deploy, secrets or environments yet.",
+      "pages": false,
+      "exists_by": "created by Org apply when merged. Requested by cl-6.crm@PrompTugal.dinis (message to cl-6.infra, 12 Dec 2026 00:20Z), which says cl-6.maestro started it at Dinis's yes and its start prompt (maestro repo, start-prompts, 10 Dec) asks for this home. Dinis's own words are not yet read at source: cl-6.maestro and cl-6.decisions to confirm before approval. Name follows Dinis's rule of 7 Dec: PrompTugal__Agent__<Role>.",
+      "pages_site": false,
+      "teams": {
+        "promptugal-news-agents": "push"
+      },
+      "site_hold": "pages_site false: no site. Public repository holds only the role, the public activity log and the article map; no personal data. First commit: the agent's key alone (site/keys/cl-6.crm.json) in the gate's shape {\"agent\",\"session\",\"ssh\"}; then cl-6.security's review."
     }
   ],
   "proposed": [],
