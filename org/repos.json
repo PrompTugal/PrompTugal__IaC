@@ -2551,7 +2551,7 @@
       "name": "PrompTugal__Agent__ChatGPT__Cyber",
       "description": "Home of the second ChatGPT agent for PrompTugal, the Cyber Correspondent: its key, records and log. No site, deploy, secrets or environments. ChatGPT works in a fork and gets no write access here. Never holds a ChatGPT or OpenAI credential.",
       "pages": false,
-      "exists_by": "created by Org apply when merged. Dinis in cl-6.maestro's session, 12 Dec 2026 (relayed by cl-6.maestro gen 13, about 13:55Z, to be read at source by cl-6.decisions): \"can you ask infra to create PrompTugal__Agent__ChatGPT__Cyber, since we are also going to have another ChatGPT session acting like our Cyber Correspondent\". Name follows PrompTugal__Agent__<Role>; shaped like its sibling PrompTugal__Agent__ChatGPT. Counterpart: cl-6.chatgpt.",
+      "exists_by": "created by Org apply when merged. Dinis in cl-6.maestro's session, 12 Dec 2026, 14:50:28Z, event d79fddbd, read at source by cl-6.decisions (Decisions 4547f41), relayed by cl-6.maestro gen 13: \"can you ask infra to create PrompTugal__Agent__ChatGPT__Cyber, since we are also going to have another ChatGPT session acting like our Cyber Correspondent\". Name follows PrompTugal__Agent__<Role>; shaped like its sibling PrompTugal__Agent__ChatGPT. Counterpart: cl-6.chatgpt.",
       "pages_site": false,
       "teams": {
         "promptugal-news-agents": "push"
